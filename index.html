@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laudo Tributário PJ · Diagnóstico Completo 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAFBFC;--bg2:#FFFFFF;--bg3:#F2F5F7;--bg4:#E8EDF2;
+  --ink:#0D1B2A;--ink2:#2D3F52;--muted:#64748B;--muted2:#94A3B8;
+  --green:#0A5F45;--green2:#0E7A58;--green3:#12966C;--green-lt:#E6F4EF;--green-bg:#F0FAF6;
+  --gold:#92700A;--gold-lt:#B8920E;--gold-bg:#FEFBEC;
+  --red:#C0392B;--red-bg:#FEF2F2;--red-lt:#FCA5A5;
+  --blue:#1D4ED8;--blue-bg:#EFF6FF;
+  --amber:#B45309;--amber-bg:#FFFBEB;
+  --border:#E2E8F0;--border2:#CBD5E1;
+  --shadow:0 1px 8px rgba(13,27,42,.07);--shadow-md:0 4px 20px rgba(13,27,42,.10);--shadow-lg:0 8px 40px rgba(13,27,42,.14);
+  --r:8px;--r-sm:5px;--r-lg:14px;
+  --fd:'Syne',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono',monospace;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.6;min-height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--green);padding:0 40px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(10,95,69,.3)}
+.topbar-inner{max-width:1100px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between}
+.topbar-brand{display:flex;align-items:center;gap:14px}
+.topbar-icon{width:34px;height:34px;background:rgba(255,255,255,.15);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.topbar-name{font-family:var(--fd);font-size:1rem;color:#fff;letter-spacing:.01em}
+.topbar-sub{font-size:.68rem;color:rgba(255,255,255,.6);margin-top:1px;font-family:var(--fm);letter-spacing:.1em}
+.topbar-badge{font-size:.68rem;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.15);padding:3px 10px;border-radius:20px}
+
+/* ── PROGRESS ── */
+.prog-bar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:58px;z-index:100;overflow-x:auto}
+.prog-inner{max-width:1100px;margin:0 auto;display:flex}
+.ptab{flex:1;min-width:130px;display:flex;align-items:center;gap:9px;padding:13px 16px;cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;font-family:var(--fb);font-size:.76rem;font-weight:500;color:var(--muted);transition:all .18s;white-space:nowrap}
+.ptab:hover{background:var(--bg3);color:var(--ink)}
+.ptab.active{color:var(--green);border-bottom-color:var(--green);font-weight:600}
+.ptab.done{color:var(--green2)}
+.pnum{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;border:1.5px solid var(--border2);color:var(--muted);flex-shrink:0;transition:all .18s}
+.ptab.active .pnum{background:var(--green);border-color:var(--green);color:#fff}
+.ptab.done .pnum{background:var(--green-lt);border-color:var(--green2);color:var(--green)}
+.plbl{display:flex;flex-direction:column;text-align:left}
+.plbl-sub{font-size:.63rem;color:var(--muted2);font-weight:400;margin-top:1px}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.panel{display:none;padding:40px 0 72px}
+.panel.active{display:block}
+
+/* ── STEP HEADER ── */
+.sh{margin-bottom:32px}
+.sh-eye{font-family:var(--fm);font-size:.62rem;color:var(--green2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:7px}
+.sh-title{font-family:var(--fd);font-size:2rem;color:var(--green);line-height:1.15;margin-bottom:10px}
+.sh-desc{font-size:.88rem;color:var(--muted);max-width:640px;line-height:1.8}
+
+/* ── CARDS DE REGIME ── */
+.regime-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px}
+.rcard{border:2px solid var(--border);border-radius:var(--r-lg);padding:20px 22px;cursor:pointer;background:var(--bg2);transition:all .18s;position:relative}
+.rcard:hover{border-color:var(--green3);background:var(--green-bg)}
+.rcard.sel{border-color:var(--green);background:var(--green-bg);box-shadow:0 0 0 4px rgba(10,95,69,.08)}
+.rcard.sel::after{content:'✓';position:absolute;top:14px;right:16px;background:var(--green);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;line-height:22px;text-align:center}
+.rc-icon{font-size:1.5rem;margin-bottom:8px}
+.rc-name{font-family:var(--fd);font-size:.95rem;color:var(--green);margin-bottom:5px}
+.rc-text{font-size:.77rem;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.rc-tag{display:inline-block;font-family:var(--fm);font-size:.62rem;background:var(--green-lt);color:var(--green2);padding:2px 8px;border-radius:3px}
+.rc-tag.gold{background:var(--gold-bg);color:var(--gold-lt)}
+.rc-tag.red{background:var(--red-bg);color:var(--red)}
+
+/* ── FORM ── */
+.fg{display:grid;gap:18px}
+.fg-2{grid-template-columns:1fr 1fr}
+.fg-3{grid-template-columns:1fr 1fr 1fr}
+.fg-1{grid-template-columns:1fr}
+.fg-full{grid-column:1/-1}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.fld-desc{font-size:.72rem;color:var(--muted);line-height:1.5}
+.fld-law{font-family:var(--fm);font-size:.62rem;color:var(--gold-lt)}
+.fld-example{font-size:.71rem;color:var(--green2);font-style:italic;margin-top:2px}
+
+.inp{width:100%;background:var(--bg2);border:1.5px solid var(--border2);color:var(--ink);font-family:var(--fb);font-size:.9rem;padding:11px 13px;border-radius:var(--r-sm);outline:none;transition:border-color .18s,box-shadow .18s;appearance:none}
+.inp:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(10,95,69,.1)}
+.inp-wrap{position:relative}
+.inp-pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-family:var(--fm);font-size:.78rem;pointer-events:none}
+.inp-suf{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-family:var(--fm);font-size:.78rem;pointer-events:none}
+.inp.has-pre{padding-left:32px;font-family:var(--fm)}
+.inp.has-suf{padding-right:40px;font-family:var(--fm)}
+select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;cursor:pointer}
+
+/* ── TOOLTIP ── */
+.tip{position:relative;display:inline-flex;align-items:center;margin-left:5px;cursor:help}
+.tip-icon{width:16px;height:16px;border-radius:50%;background:var(--bg4);border:1px solid var(--border2);color:var(--muted);font-size:.65rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.tip-box{display:none;position:absolute;left:24px;top:-4px;background:var(--ink);color:#fff;font-size:.73rem;padding:10px 13px;border-radius:6px;width:240px;z-index:50;line-height:1.55;font-weight:400}
+.tip:hover .tip-box{display:block}
+
+/* ── TOGGLE CHIPS ── */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 16px;border:1.5px solid var(--border2);border-radius:20px;cursor:pointer;font-size:.79rem;font-weight:500;color:var(--muted);background:var(--bg2);transition:all .15s;font-family:var(--fb)}
+.chip:hover{border-color:var(--green3);color:var(--green)}
+.chip.on{border-color:var(--green);background:var(--green);color:#fff;font-weight:600}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:28px 0}
+.section-title{font-family:var(--fd);font-size:1.05rem;color:var(--green);margin-bottom:4px}
+.section-sub{font-size:.79rem;color:var(--muted);margin-bottom:18px;line-height:1.6}
+
+/* ── HINT BOX ── */
+.hint-box{background:var(--green-bg);border:1px solid rgba(10,95,69,.2);border-left:3px solid var(--green);border-radius:var(--r);padding:16px 18px;margin-top:18px}
+.hint-box h4{font-size:.82rem;font-weight:700;color:var(--green);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.hint-box p,.hint-box li{font-size:.78rem;color:var(--ink2);line-height:1.7}
+.hint-box ul{padding-left:16px}
+.hint-law{font-family:var(--fm);font-size:.63rem;color:var(--gold-lt);margin-top:9px;padding-top:7px;border-top:1px solid rgba(10,95,69,.15)}
+
+.warn-box{background:var(--amber-bg);border:1px solid rgba(180,83,9,.2);border-left:3px solid var(--amber);border-radius:var(--r);padding:14px 17px;margin-top:14px}
+.warn-box p{font-size:.78rem;color:var(--amber);line-height:1.6}
+
+/* ── NAV ── */
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:22px;border-top:1px solid var(--border)}
+.btn{font-family:var(--fb);font-size:.85rem;font-weight:600;padding:11px 24px;border-radius:var(--r-sm);cursor:pointer;transition:all .16s;border:none;letter-spacing:.01em}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border2)}
+.btn-ghost:hover{background:var(--bg3);color:var(--ink)}
+.btn-primary{background:var(--green);color:#fff;padding:12px 32px}
+.btn-primary:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-calc{background:var(--green);color:#fff;font-size:.9rem;padding:13px 36px;font-family:var(--fd)}
+.btn-calc:hover{background:var(--green2)}
+
+/* ── RESULTS ── */
+.laudo-header{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);border-radius:var(--r-lg);padding:36px 40px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden}
+.laudo-header::before{content:'';position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05)}
+.laudo-header::after{content:'';position:absolute;right:60px;bottom:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.04)}
+.lh-eye{font-family:var(--fm);font-size:.62rem;color:rgba(255,255,255,.55);letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.lh-title{font-family:var(--fd);font-size:1.8rem;margin-bottom:5px}
+.lh-sub{font-size:.83rem;color:rgba(255,255,255,.7);margin-bottom:18px}
+.lh-chips{display:flex;gap:8px;flex-wrap:wrap}
+.lh-chip{font-family:var(--fm);font-size:.62rem;padding:3px 10px;border-radius:3px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
+.lh-chip.warn{background:rgba(250,204,21,.2);color:#FDE68A}
+.lh-chip.ok{background:rgba(52,211,153,.2);color:#6EE7B7}
+
+/* ── SUMMARY CARDS ── */
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.scard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.sc-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:7px}
+.sc-val{font-family:var(--fm);font-size:1.35rem;font-weight:500;line-height:1}
+.sc-val.big{font-size:1.75rem;color:var(--green)}
+.sc-val.red{color:var(--red)}
+.sc-sub{font-size:.7rem;color:var(--muted);margin-top:5px}
+
+/* ── ALERT ── */
+.alert{border-radius:var(--r-sm);padding:11px 16px;font-size:.79rem;margin-bottom:10px;border:1px solid;display:none;font-weight:500;line-height:1.5}
+.alert.show{display:block}
+.alert.amber{background:var(--amber-bg);border-color:rgba(180,83,9,.25);color:var(--amber)}
+.alert.red{background:var(--red-bg);border-color:rgba(192,57,43,.25);color:var(--red)}
+.alert.green{background:var(--green-bg);border-color:rgba(10,95,69,.25);color:var(--green2)}
+.alert.blue{background:var(--blue-bg);border-color:rgba(29,78,216,.2);color:var(--blue)}
+
+/* ── CASCATA ── */
+.card-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 28px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cs-title{font-family:var(--fd);font-size:1rem;color:var(--green);margin-bottom:3px}
+.cs-sub{font-size:.76rem;color:var(--muted);margin-bottom:20px}
+.ci{margin-bottom:14px}
+.ci-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.ci-name{font-size:.82rem;font-weight:600;color:var(--ink2)}
+.ci-law-btn{font-family:var(--fm);font-size:.61rem;color:var(--gold-lt);cursor:pointer;border:none;background:none;padding:0;text-decoration:underline dotted}
+.ci-row{display:flex;align-items:center;gap:10px}
+.ci-track{flex:1;height:9px;background:var(--bg3);border-radius:5px;overflow:hidden}
+.ci-fill{height:100%;border-radius:5px;width:0;transition:width .85s cubic-bezier(.25,1,.5,1)}
+.ci-amt{font-family:var(--fm);font-size:.79rem;min-width:108px;text-align:right;font-weight:500;color:var(--ink)}
+.ci-pct{font-family:var(--fm);font-size:.7rem;color:var(--muted);min-width:40px;text-align:right}
+.ci-why{font-size:.73rem;color:var(--muted);margin-top:3px;line-height:1.5}
+.ci-detail{display:none;margin-top:6px;padding:10px 13px;background:var(--bg3);border-radius:var(--r-sm);font-size:.74rem;color:var(--ink2);line-height:1.6;border-left:2px solid var(--green3)}
+.ci-detail.open{display:block}
+.cas-total{border-top:2px solid var(--border);margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+.cas-total-lbl{font-size:.88rem;font-weight:700;color:var(--ink)}
+.cas-total-val{font-family:var(--fm);font-size:1.25rem;font-weight:700;color:var(--red)}
+
+/* ── COMPARE TABLE ── */
+.ctable{width:100%;border-collapse:collapse;font-size:.79rem}
+.ctable th{font-family:var(--fm);font-size:.61rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding:10px 13px;text-align:left;border-bottom:2px solid var(--border)}
+.ctable td{padding:12px 13px;border-bottom:1px solid var(--border);color:var(--ink);vertical-align:middle}
+.ctable tr:last-child td{border-bottom:none}
+.ctable tr.hl td{background:var(--green-bg)}
+.ctable .mono{font-family:var(--fm);font-weight:500}
+.ctable .best{color:var(--green);font-weight:700}
+.bdg{display:inline-block;font-size:.6rem;font-family:var(--fm);padding:2px 7px;border-radius:3px;margin-left:5px;vertical-align:middle}
+.bdg-green{background:var(--green-lt);color:var(--green)}
+.bdg-blue{background:var(--blue-bg);color:var(--blue)}
+.bdg-gold{background:var(--gold-bg);color:var(--gold-lt)}
+
+/* ══ LAUDO FINAL ══ */
+.laudo-section{margin-top:8px}
+.laudo-title-bar{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:16px;border-bottom:2px solid var(--green)}
+.lt-icon{width:42px;height:42px;background:var(--green);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.lt-title{font-family:var(--fd);font-size:1.5rem;color:var(--green)}
+.lt-sub{font-size:.78rem;color:var(--muted)}
+
+/* Recomendação card */
+.rec-card{border-radius:var(--r-lg);overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow-md)}
+.rec-header{padding:18px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.rec-header.green-h{background:var(--green);color:#fff}
+.rec-header.blue-h{background:#1E3A6E;color:#fff}
+.rec-header.gold-h{background:#6B4E0A;color:#fff}
+.rec-header.dark-h{background:var(--ink);color:#fff}
+.rec-h-left{}
+.rec-num{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;opacity:.6;text-transform:uppercase;margin-bottom:4px}
+.rec-htitle{font-family:var(--fd);font-size:1.15rem;margin-bottom:3px}
+.rec-hdesc{font-size:.78rem;opacity:.8;line-height:1.6}
+.rec-h-badge{flex-shrink:0;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:5px;text-align:center}
+.rec-h-badge .rbv{font-family:var(--fd);font-size:1.3rem;font-weight:700}
+.rec-h-badge .rbl{font-size:.64rem;opacity:.75;white-space:nowrap}
+.rec-body{background:var(--bg2);padding:20px 22px;border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r-lg) var(--r-lg)}
+
+/* Cenário atual vs recomendado */
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.scen{padding:16px 18px}
+.scen-atual{background:var(--red-bg)}
+.scen-ideal{background:var(--green-bg)}
+.scen-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.scen-atual .scen-label{color:var(--red)}
+.scen-ideal .scen-label{color:var(--green)}
+.scen-val{font-family:var(--fm);font-size:1.25rem;font-weight:600;margin-bottom:4px}
+.scen-atual .scen-val{color:var(--red)}
+.scen-ideal .scen-val{color:var(--green)}
+.scen-items{list-style:none}
+.scen-items li{font-size:.75rem;color:var(--muted);padding:3px 0;display:flex;gap:6px;line-height:1.5}
+.scen-items li::before{content:'•';color:inherit;flex-shrink:0}
+.scen-atual .scen-items li::before{color:var(--red)}
+.scen-ideal .scen-items li::before{color:var(--green)}
+
+.economy-banner{background:linear-gradient(90deg,var(--green-lt),var(--green-bg));border:1px solid rgba(10,95,69,.2);border-radius:var(--r-sm);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.eb-left{font-size:.78rem;color:var(--green2)}
+.eb-val{font-family:var(--fd);font-size:1.4rem;color:var(--green);font-weight:700}
+.eb-law{font-family:var(--fm);font-size:.62rem;color:var(--gold-lt);margin-top:2px}
+
+/* Ação steps */
+.action-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.astep{background:var(--bg3);border-radius:var(--r);padding:15px 16px;border:1px solid var(--border)}
+.astep-n{font-family:var(--fd);font-size:1.5rem;color:var(--border2);margin-bottom:6px;line-height:1}
+.astep-t{font-size:.8rem;font-weight:700;color:var(--green);margin-bottom:4px}
+.astep-d{font-size:.74rem;color:var(--muted);line-height:1.55}
+.astep-law{font-family:var(--fm);font-size:.61rem;color:var(--gold-lt);margin-top:7px}
+
+/* Holding gauge */
+.holding-verdict{border-radius:var(--r-lg);margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow-md)}
+.hv-bar{height:7px}
+.hv-bar-fill{height:100%;transition:width 1.2s cubic-bezier(.25,1,.5,1)}
+.hv-main{padding:24px 26px;background:var(--bg2);border:1px solid var(--border);border-top:none}
+.hv-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.hv-verdict{font-family:var(--fd);font-size:1.2rem;color:var(--green)}
+.hv-score{font-family:var(--fm);font-size:.78rem;color:var(--muted);text-align:right}
+.hv-score span{font-size:1.2rem;color:var(--green);font-weight:500;display:block}
+.hv-desc{font-size:.8rem;color:var(--ink2);line-height:1.7;margin-bottom:16px}
+.criteria-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crit-item{background:var(--bg3);border-radius:var(--r-sm);padding:12px 14px;border:1px solid var(--border)}
+.crit-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.crit-name{font-size:.77rem;font-weight:600;color:var(--ink2)}
+.crit-pts{font-family:var(--fm);font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:3px}
+.crit-pts.pos{background:var(--green-lt);color:var(--green)}
+.crit-pts.neg{background:var(--bg4);color:var(--muted)}
+.crit-pts.neutral{background:var(--amber-bg);color:var(--amber)}
+.crit-body{font-size:.73rem;color:var(--muted);line-height:1.5}
+.crit-law{font-family:var(--fm);font-size:.61rem;color:var(--gold-lt);margin-top:5px}
+
+/* CTA print */
+.print-cta{background:var(--green);border-radius:var(--r-lg);padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}
+.print-cta h3{font-family:var(--fd);font-size:1rem;color:#fff;margin-bottom:4px}
+.print-cta p{font-size:.77rem;color:rgba(255,255,255,.7);max-width:500px;line-height:1.6}
+.btn-print{background:#fff;color:var(--green);font-family:var(--fb);font-weight:700;font-size:.83rem;padding:11px 22px;border:none;border-radius:var(--r-sm);cursor:pointer;white-space:nowrap}
+
+/* Print */
+@media print{
+  .topbar,.prog-bar,.wiz-nav,.print-cta,.panel:not(.active){display:none!important}
+  .panel.active{display:block;padding:0}
+  body{background:#fff}
+  .laudo-header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* Responsive */
+@media(max-width:800px){
+  .fg-2,.fg-3{grid-template-columns:1fr}
+  .sum-grid{grid-template-columns:1fr 1fr}
+  .regime-grid,.action-steps,.criteria-list,.scenario-grid{grid-template-columns:1fr}
+  .wrap{padding:0 14px}
+  .topbar{padding:0 16px}
+  .laudo-header{padding:22px 20px}
+  .print-cta{flex-direction:column;align-items:flex-start}
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <div class="topbar-icon">📋</div>
+      <div>
+        <div class="topbar-name">Laudo Tributário PJ</div>
+        <div class="topbar-sub">Diagnóstico completo · Brasil 2026 · Lei 15.270/2025</div>
+      </div>
+    </div>
+    <span class="topbar-badge">Educacional · Consulte seu contador</span>
+  </div>
+</header>
+<nav class="prog-bar">
+  <div class="prog-inner">
+    <button class="ptab active" onclick="goStep(1)" id="pt1"><span class="pnum" id="pn1">1</span><span class="plbl"><span>Empresa</span><span class="plbl-sub">Perfil e regime</span></span></button>
+    <button class="ptab" onclick="goStep(2)" id="pt2"><span class="pnum" id="pn2">2</span><span class="plbl"><span>Financeiro</span><span class="plbl-sub">Receita e custos</span></span></button>
+    <button class="ptab" onclick="goStep(3)" id="pt3"><span class="pnum" id="pn3">3</span><span class="plbl"><span>Sócio e PF</span><span class="plbl-sub">Retiradas e renda</span></span></button>
+    <button class="ptab" onclick="goStep(4)" id="pt4"><span class="pnum" id="pn4">4</span><span class="plbl"><span>Patrimônio</span><span class="plbl-sub">Holding e estrutura</span></span></button>
+    <button class="ptab" onclick="goStep(5)" id="pt5"><span class="pnum" id="pn5">5</span><span class="plbl"><span>Laudo Final</span><span class="plbl-sub">Diagnóstico e plano</span></span></button>
+  </div>
+</nav>
+
+<div class="wrap">
+<!-- ══════════ STEP 1: EMPRESA ══════════ -->
+<div class="panel active" id="step1">
+  <div class="sh">
+    <div class="sh-eye">Etapa 1 de 5 · Perfil da empresa</div>
+    <h1 class="sh-title">Qual é o tipo da sua empresa?</h1>
+    <p class="sh-desc">Selecione o regime tributário atual. Se não souber qual é o seu, pergunte ao seu contador ou verifique o cartão do CNPJ — o regime está descrito lá.</p>
+  </div>
+
+  <div class="regime-grid">
+    <div class="rcard" id="rc-simples" onclick="pickRegime('simples',this)">
+      <div class="rc-icon">🟢</div>
+      <div class="rc-name">Simples Nacional</div>
+      <div class="rc-text">Regime simplificado para pequenas empresas. Paga tudo num único boleto (DAS) que reúne IRPJ, CSLL, PIS, COFINS, CPP e ISS/IPI. A alíquota varia conforme seu faturamento dos últimos 12 meses.</div>
+      <span class="rc-tag">Limite: até R$ 4,8 milhões/ano</span>
+    </div>
+    <div class="rcard" id="rc-presumido" onclick="pickRegime('presumido',this)">
+      <div class="rc-icon">🔵</div>
+      <div class="rc-name">Lucro Presumido</div>
+      <div class="rc-text">A Receita Federal presume sua margem de lucro com base na atividade. Você paga impostos sobre essa margem presumida, não sobre o lucro real. PIS e COFINS são simples (sem créditos de entrada).</div>
+      <span class="rc-tag">Limite: até R$ 78 milhões/ano</span>
+    </div>
+    <div class="rcard" id="rc-real" onclick="pickRegime('real',this)">
+      <div class="rc-icon">🟠</div>
+      <div class="rc-name">Lucro Real</div>
+      <div class="rc-text">Impostos calculados sobre o lucro efetivo (receitas menos despesas reais). Obrigatório acima de R$ 78M ou para bancos e seguradoras. PIS e COFINS mais altos, mas com créditos de compras.</div>
+      <span class="rc-tag gold">Obrigatório em alguns casos</span>
+    </div>
+    <div class="rcard" id="rc-pf" onclick="pickRegime('pf',this)">
+      <div class="rc-icon">⚪</div>
+      <div class="rc-name">Ainda não tenho empresa (Pessoa Física)</div>
+      <div class="rc-text">Profissional autônomo, freelancer ou prestador sem PJ constituída. Tributa pela tabela progressiva do IRPF (até 27,5%). O diagnóstico mostrará se compensa abrir uma empresa.</div>
+      <span class="rc-tag red">Sem PJ — IRPF até 27,5%</span>
+    </div>
+  </div>
+
+  <div id="bloco-atividade" class="hidden">
+    <div class="section-title">Atividade e estrutura</div>
+    <div class="section-sub">Algumas informações adicionais para calibrar o cálculo corretamente.</div>
+    <div class="fg fg-2">
+      <div class="fld" id="wrap-atividade">
+        <label>Atividade principal da empresa <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Define o percentual de presunção no LP (ex: serviços = 32%, comércio = 8%) e a alíquota aproximada no Simples.</span></span></label>
+        <select class="inp" id="atividade">
+          <option value="comercio">Comércio e revenda de mercadorias</option>
+          <option value="industria">Indústria e fabricação</option>
+          <option value="servicos_geral">Serviços em geral (limpeza, cabeleireiro, estética…)</option>
+          <option value="servicos_prof">Serviços profissionais (consultorias, advocacia, contabilidade, TI…)</option>
+          <option value="transporte_carga">Transporte de cargas</option>
+          <option value="transporte_pass">Transporte de passageiros</option>
+          <option value="imobiliaria">Imobiliária, incorporação, loteamento</option>
+          <option value="financeiro">Financeiro, factoring, crédito</option>
+        </select>
+        <span class="fld-law">Lei 9.249/95 · Art. 15 (IRPJ) e Art. 20 (CSLL)</span>
+        <span class="fld-example">Ex: consultoria de TI → "Serviços profissionais" (presunção 32%)</span>
+      </div>
+      <div class="fld" id="wrap-anexo" style="display:none">
+        <label>Anexo do Simples Nacional <span class="tip"><span class="tip-icon">?</span><span class="tip-box">O Anexo define a tabela de alíquotas. Seu contador sabe qual é o correto. Dúvida: comércio = Anexo I, serviços de TI/publicidade = Anexo V.</span></span></label>
+        <select class="inp" id="anexo">
+          <option value="1">Anexo I — Comércio (supermercado, loja, distribuidora)</option>
+          <option value="2">Anexo II — Indústria (fábrica, manufatura)</option>
+          <option value="3">Anexo III — Serviços (escritório contábil, academia, turismo…)</option>
+          <option value="4">Anexo IV — Serviços (construção, limpeza, vigilância, obras)</option>
+          <option value="5">Anexo V — Serviços intelectuais (TI, publicidade, engenharia, auditoria)</option>
+        </select>
+        <span class="fld-law">LC 123/2006 · CGSN 140/2018 · Resolução</span>
+      </div>
+      <div class="fld">
+        <label>Quantos sócios tem a empresa?</label>
+        <select class="inp" id="num-socios">
+          <option value="1">1 sócio</option>
+          <option value="2">2 sócios</option>
+          <option value="3">3 ou mais sócios</option>
+        </select>
+        <span class="fld-desc">Afeta a distribuição por sócio no diagnóstico final</span>
+      </div>
+      <div class="fld">
+        <label>Há quanto tempo a empresa está ativa?</label>
+        <select class="inp" id="tempo-empresa">
+          <option value="novo">Menos de 1 ano (MEI ou nova empresa)</option>
+          <option value="1-3">1 a 3 anos</option>
+          <option value="3-10">3 a 10 anos</option>
+          <option value="10+">Mais de 10 anos</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint-box" id="hint-regime">
+      <h4>💡 O que este regime significa para você</h4>
+      <p id="hint-regime-txt">Selecione um regime acima.</p>
+      <div class="hint-law" id="hint-regime-law"></div>
+    </div>
+  </div>
+
+  <div class="wiz-nav"><span></span><button class="btn btn-primary" onclick="goStep(2)">Próximo: Dados Financeiros →</button></div>
+</div>
+
+<!-- ══════════ STEP 2: FINANCEIRO ══════════ -->
+<div class="panel" id="step2">
+  <div class="sh">
+    <div class="sh-eye">Etapa 2 de 5 · Dados financeiros da empresa</div>
+    <h1 class="sh-title">Quanto a empresa fatura e gasta?</h1>
+    <p class="sh-desc">Preencha com valores anuais. Estimativas próximas da realidade são suficientes — o diagnóstico é orientativo, não substitui a contabilidade oficial.</p>
+  </div>
+
+  <div class="section-title">Receita e Lucro</div>
+  <div class="fg fg-2" style="margin-bottom:24px">
+    <div class="fld">
+      <label>Receita bruta anual (faturamento total) <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Soma de todas as notas fiscais emitidas no ano, antes de qualquer desconto ou imposto. É o valor que consta na sua DRE como "Receita Bruta".</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="receita" placeholder="0" min="0" step="10000" oninput="updateLiveHints()"></div>
+      <span class="fld-desc">Ex: se emitiu R$ 1.200.000 em notas no ano → digite 1200000</span>
+    </div>
+    <div class="fld">
+      <label>Lucro líquido estimado <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Receita menos todos os custos e despesas operacionais (salários, aluguel, fornecedores, etc.), antes dos impostos. Se não souber exato, use a margem de lucro % abaixo.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="lucro" placeholder="0" min="0" step="5000" oninput="updateLiveHints()"></div>
+      <span class="fld-desc">Essencial para Lucro Real. No LP/Simples, ajuda no comparativo de regimes</span>
+    </div>
+    <div class="fld">
+      <label>Margem de lucro real (%) <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Se não souber o lucro em reais, informe aqui a margem. Ex: se de cada R$100 faturados sobram R$30 → 30%. O sistema calcula o lucro automaticamente.</span></span></label>
+      <div class="inp-wrap"><input type="number" class="inp has-suf" id="margem" placeholder="0" min="0" max="100" step="1" oninput="margem2lucro()"><span class="inp-suf">%</span></div>
+      <span class="fld-desc">Opcional — preencha se não souber o lucro em reais</span>
+    </div>
+    <div class="fld">
+      <label>Despesas operacionais dedutíveis/ano <span class="tip"><span class="tip-icon">?</span><span class="tip-box">No Lucro Real, despesas como aluguel, salários, materiais, energia, serviços de terceiros são deduzidas antes do IRPJ/CSLL. No LP/Simples, não impactam diretamente os impostos.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="despesas" placeholder="0" min="0" step="5000"></div>
+      <span class="fld-desc">Aluguel, fornecedores, energia, serviços terceiros, etc.</span>
+    </div>
+  </div>
+
+  <div class="section-title">Folha de pagamento e encargos</div>
+  <div class="section-sub">Afeta o CPP no Simples e os encargos trabalhistas no Lucro Real/Presumido.</div>
+  <div class="fg fg-2" style="margin-bottom:24px">
+    <div class="fld">
+      <label>Folha de salários de funcionários/ano <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Soma dos salários brutos pagos a funcionários CLT no ano. Não inclui o pró-labore do sócio (esse vem no step 3).</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="folha" placeholder="0" min="0" step="5000"></div>
+      <span class="fld-desc">Somente funcionários com carteira assinada (CLT)</span>
+    </div>
+    <div class="fld">
+      <label>Número de funcionários CLT</label>
+      <select class="inp" id="num-func">
+        <option value="0">Nenhum (sócios apenas)</option>
+        <option value="1-5">1 a 5 funcionários</option>
+        <option value="6-20">6 a 20 funcionários</option>
+        <option value="21+">Mais de 20 funcionários</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section-title">Aplicações financeiras dentro da PJ</div>
+  <div class="section-sub">Dinheiro investido no nome da empresa (CNPJ), não no seu CPF pessoal.</div>
+  <div class="fg fg-2" style="margin-bottom:24px">
+    <div class="fld">
+      <label>Saldo total aplicado pela PJ <span class="tip"><span class="tip-icon">?</span><span class="tip-box">CDB, fundos de investimento, Tesouro Direto ou qualquer aplicação no nome do CNPJ. O rendimento dessas aplicações é tributado diferente de aplicações pessoais.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="aplic-saldo" placeholder="0" min="0" step="10000"></div>
+    </div>
+    <div class="fld">
+      <label>Rendimento anual das aplicações da PJ</label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="aplic-rend" placeholder="0" min="0" step="1000"></div>
+      <span class="fld-desc">Se não souber, use 10% do saldo como estimativa (CDI ~12% a.a.)</span>
+    </div>
+  </div>
+
+  <div class="section-title">Patrimônio líquido e capital social</div>
+  <div class="section-sub">Necessário para calcular a possibilidade de Juros sobre Capital Próprio (JCP).</div>
+  <div class="fg fg-2">
+    <div class="fld">
+      <label>Patrimônio líquido da empresa <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Patrimônio líquido = Capital social + Reservas + Lucros acumulados, constante no balanço patrimonial. Serve de base para calcular o JCP, uma forma eficiente de distribuição disponível no Lucro Real.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="patr-liq" placeholder="0" min="0" step="10000"></div>
+      <span class="fld-desc">Está no balanço patrimonial. Dúvida: pergunte ao contador</span>
+    </div>
+    <div class="fld">
+      <label>Capital social integralizado</label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="cap-social" placeholder="0" min="0" step="5000"></div>
+      <span class="fld-desc">Valor registrado no contrato social / JUCEB</span>
+    </div>
+  </div>
+
+  <div class="hint-box" style="margin-top:20px">
+    <h4>📊 Por que pedimos esses dados?</h4>
+    <ul>
+      <li><strong>Receita bruta:</strong> define o regime possível e a alíquota do Simples</li>
+      <li><strong>Lucro real:</strong> base do IRPJ/CSLL no Lucro Real e comparativo de regimes</li>
+      <li><strong>Patrimônio líquido:</strong> permite calcular o JCP (Juros sobre Capital Próprio), disponível no Lucro Real — pode reduzir IRPJ e distribuir com IRRF de apenas 17,5%</li>
+      <li><strong>Aplicações da PJ:</strong> a carga tributária sobre rendimentos varia muito entre regimes</li>
+    </ul>
+    <div class="hint-law">Lei 9.249/95 · Art. 9º (JCP) · Lei 9.430/96 · Lei 9.718/98</div>
+  </div>
+
+  <div class="wiz-nav">
+    <button class="btn btn-ghost" onclick="goStep(1)">← Voltar</button>
+    <button class="btn btn-primary" onclick="goStep(3)">Próximo: Sócio e PF →</button>
+  </div>
+</div>
+<!-- ══════════ STEP 3: SÓCIO E PF ══════════ -->
+<div class="panel" id="step3">
+  <div class="sh">
+    <div class="sh-eye">Etapa 3 de 5 · Retiradas e renda pessoal</div>
+    <h1 class="sh-title">Como você retira dinheiro da empresa?</h1>
+    <p class="sh-desc">Essas informações calculam o IRRF sobre dividendos (Lei 15.270/2025), o IRPFM (imposto mínimo de alta renda) e mostram as formas mais eficientes de remuneração.</p>
+  </div>
+
+  <div class="section-title">Formas de retirada da empresa</div>
+  <div class="section-sub">Preencha todas as formas de retirada que você usa atualmente.</div>
+  <div class="fg fg-2" style="margin-bottom:24px">
+    <div class="fld">
+      <label>Distribuição de lucros — total anual <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Dividendo é a parte do lucro que o sócio retira. Era 100% isento de IR. Desde jan/2026 (Lei 15.270), há IRRF de 10% quando a distribuição mensal da mesma empresa supera R$50.000.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="distribuicao" placeholder="0" min="0" step="10000" oninput="checkIRRF()"></div>
+      <span class="fld-law">Lei 15.270/2025 · Art. 6º-A · Vigência: jan/2026</span>
+    </div>
+    <div class="fld">
+      <label>Distribuição mensal típica <span class="tip"><span class="tip-icon">?</span><span class="tip-box">O gatilho do IRRF de 10% é por mês. Se você retira mais de R$50.000 da mesma empresa num mês, a empresa retém 10% sobre o valor total daquele mês — não só sobre o excedente.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="dist-mensal" placeholder="0" min="0" step="1000" oninput="checkIRRF()"></div>
+      <span class="fld-desc">Gatilho IRRF = R$ 50.001/mês da mesma PJ</span>
+    </div>
+    <div class="fld">
+      <label>Pró-labore mensal (remuneração pelo trabalho) <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Pró-labore é o salário do sócio administrador. É obrigatório para quem trabalha na empresa. Sobre ele incidem INSS (11%, teto R$908,85/mês) e IRPF pela tabela progressiva.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="prolabore-mensal" placeholder="0" min="0" step="500" oninput="calcProlaboreAnual()"></div>
+      <span class="fld-desc">Em 2026: isenção de IRPF até R$5.000/mês (R$60.000/ano)</span>
+    </div>
+    <div class="fld">
+      <label>Você já usa Juros sobre Capital Próprio (JCP)?</label>
+      <div class="chips" id="chips-jcp">
+        <button class="chip" onclick="toggleChip(this,'usa-jcp','nao')">Não, nunca ouvi falar</button>
+        <button class="chip" onclick="toggleChip(this,'usa-jcp','nao-mas')">Não, mas quero entender</button>
+        <button class="chip" onclick="toggleChip(this,'usa-jcp','sim')">Sim, já uso</button>
+      </div>
+      <span class="fld-law">Lei 9.249/95 · Art. 9º · Disponível no Lucro Real</span>
+    </div>
+  </div>
+
+  <div id="bloco-irrf-alert" class="alert amber" style="display:none">
+    ⚠️ <strong>Atenção — IRRF ativo:</strong> Sua distribuição mensal de <span id="irrf-val-alert">R$0</span> ultrapassa R$50.000. A empresa deve reter 10% sobre o valor total distribuído naquele mês. Veja como otimizar no diagnóstico.
+  </div>
+
+  <div class="section-title" style="margin-top:8px">Renda pessoal de outras fontes (PF)</div>
+  <div class="section-sub">Inclua toda a sua renda anual — é necessário para calcular o IRPFM (imposto mínimo) e o IRPF total.</div>
+  <div class="fg fg-2" style="margin-bottom:24px">
+    <div class="fld">
+      <label>Rendimentos de aplicações <strong>tributáveis</strong> (CDB, fundos, Tesouro) <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Aplicações que pagam IR na fonte (tabela regressiva 15%-22,5%). Entram na base do IRPFM — o imposto mínimo de alta renda para quem ganha mais de R$600k/ano.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="rend-trib" placeholder="0" min="0" step="5000"></div>
+      <span class="fld-law">Lei 11.033/2004 · Compõem base IRPFM · Lei 15.270/2025</span>
+    </div>
+    <div class="fld">
+      <label>Rendimentos de aplicações <strong>isentas</strong> (LCI, LCA, CRI, CRA, FII, poupança) <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Aplicações isentas de IR. Melhor ainda: ficam FORA da base do IRPFM. Para quem ganha mais de R$600k/ano, trocar CDB por LCI/LCA pode reduzir o imposto mínimo.</span></span></label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="rend-isento" placeholder="0" min="0" step="5000"></div>
+      <span class="fld-law">Lei 11.033/2004 · Art. 3º · Excluídos da base IRPFM</span>
+    </div>
+    <div class="fld">
+      <label>Receita de aluguéis de imóveis pessoais/ano</label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="aluguel" placeholder="0" min="0" step="1000"></div>
+      <span class="fld-desc">Aluguel pago por terceiros para seus imóveis no CPF</span>
+    </div>
+    <div class="fld">
+      <label>Outros rendimentos PF (salários externos, outros)</label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="outros-rend" placeholder="0" min="0" step="1000"></div>
+    </div>
+  </div>
+
+  <div class="hint-box">
+    <h4>⚖️ O que é o IRPFM e quando ele te afeta</h4>
+    <p>A Lei 15.270/2025 criou o <strong>Imposto de Renda Mínimo</strong> para pessoas físicas com renda total acima de R$600.000/ano. A alíquota vai de 0% (em R$600k) a 10% (em R$1,2M ou mais). O que entra na conta: dividendos + pró-labore + CDB/fundos + aluguéis. O que <strong>não entra</strong>: LCI, LCA, CRI, CRA, FII, poupança. O IR que você já pagou ao longo do ano é descontado — sem tributação dupla.</p>
+    <div class="hint-law">Lei 15.270/2025 · Art. 16-A · Lei 9.250/95 · DIRPF 2027 (exercício 2026)</div>
+  </div>
+
+  <div class="wiz-nav">
+    <button class="btn btn-ghost" onclick="goStep(2)">← Voltar</button>
+    <button class="btn btn-primary" onclick="goStep(4)">Próximo: Patrimônio →</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 4: PATRIMÔNIO ══════════ -->
+<div class="panel" id="step4">
+  <div class="sh">
+    <div class="sh-eye">Etapa 4 de 5 · Patrimônio e estrutura societária</div>
+    <h1 class="sh-title">Qual é o seu cenário patrimonial?</h1>
+    <p class="sh-desc">Essas informações determinam se uma holding patrimonial faz sentido para você — e qual seria a estrutura mais eficiente para proteger e transferir seu patrimônio com menor custo tributário.</p>
+  </div>
+
+  <div class="section-title">Estrutura societária atual</div>
+  <div class="fg fg-2" style="margin-bottom:22px">
+    <div class="fld">
+      <label>Quantas empresas você participa como sócio?</label>
+      <div class="chips" id="chips-multi">
+        <button class="chip" onclick="toggleChip(this,'multi-emp','1')">Somente esta</button>
+        <button class="chip" onclick="toggleChip(this,'multi-emp','2')">2 empresas</button>
+        <button class="chip" onclick="toggleChip(this,'multi-emp','3+')">3 ou mais</button>
+      </div>
+      <span class="fld-desc">Holding permite centralizar dividendos entre empresas sem IRPF</span>
+    </div>
+    <div class="fld">
+      <label>Você recebe dividendos de mais de uma empresa por mês?</label>
+      <div class="chips" id="chips-multidiv">
+        <button class="chip" onclick="toggleChip(this,'multi-div','nao')">Não</button>
+        <button class="chip" onclick="toggleChip(this,'multi-div','sim')">Sim</button>
+      </div>
+      <span class="fld-law">Lei 15.270/2025 · gatilho é por empresa, não somado</span>
+    </div>
+  </div>
+
+  <div class="section-title">Imóveis e patrimônio</div>
+  <div class="fg fg-2" style="margin-bottom:22px">
+    <div class="fld">
+      <label>Você possui imóveis no seu CPF pessoal?</label>
+      <div class="chips" id="chips-imoveis">
+        <button class="chip" onclick="toggleChip(this,'imoveis','nao')">Não</button>
+        <button class="chip" onclick="toggleChip(this,'imoveis','1-2')">Sim, 1 ou 2 imóveis</button>
+        <button class="chip" onclick="toggleChip(this,'imoveis','3+')">Sim, 3 ou mais imóveis</button>
+      </div>
+      <span class="fld-desc">Holding pode reduzir ganho de capital e facilitar a venda</span>
+    </div>
+    <div class="fld">
+      <label>Valor aproximado do patrimônio total (PJ + PF)</label>
+      <div class="inp-wrap"><span class="inp-pre">R$</span><input type="number" class="inp has-pre" id="patr-total" placeholder="0" min="0" step="100000"></div>
+      <span class="fld-desc">Patrimônio empresarial + imóveis + investimentos pessoais</span>
+    </div>
+  </div>
+
+  <div class="section-title">Planejamento sucessório e objetivos</div>
+  <div class="fg fg-2" style="margin-bottom:22px">
+    <div class="fld">
+      <label>Você tem filhos ou herdeiros para quem pretende transferir patrimônio?</label>
+      <div class="chips" id="chips-herd">
+        <button class="chip" onclick="toggleChip(this,'herdeiros','nao')">Não por enquanto</button>
+        <button class="chip" onclick="toggleChip(this,'herdeiros','futuro')">Futuramente sim</button>
+        <button class="chip" onclick="toggleChip(this,'herdeiros','sim')">Sim, já quero planejar</button>
+      </div>
+      <span class="fld-law">CC · Art. 1.390 (usufruto) · ITCMD estadual</span>
+    </div>
+    <div class="fld">
+      <label>Pretende investir parte do lucro da empresa em vez de sacar?</label>
+      <div class="chips" id="chips-investpj">
+        <button class="chip" onclick="toggleChip(this,'investpj','nao')">Prefiro sacar tudo</button>
+        <button class="chip" onclick="toggleChip(this,'investpj','parte')">Parte sim (reinvestir)</button>
+        <button class="chip" onclick="toggleChip(this,'investpj','sim')">Sim, quero investir pela PJ</button>
+      </div>
+      <span class="fld-desc">Holding como veículo de investimento: carga até 34% (vs IRPFM+IR aplicações PF)</span>
+    </div>
+    <div class="fld">
+      <label>Você já possui ou está considerando uma holding?</label>
+      <div class="chips" id="chips-holding">
+        <button class="chip" onclick="toggleChip(this,'holding-atual','nao')">Não tenho e nunca pensei</button>
+        <button class="chip" onclick="toggleChip(this,'holding-atual','cogita')">Estou pensando nisso</button>
+        <button class="chip" onclick="toggleChip(this,'holding-atual','sim')">Já tenho uma holding</button>
+      </div>
+    </div>
+    <div class="fld">
+      <label>Qual é o seu principal objetivo com o planejamento tributário?</label>
+      <select class="inp" id="objetivo">
+        <option value="pagar-menos">Pagar menos imposto agora</option>
+        <option value="distribuir-melhor">Distribuir o lucro de forma mais eficiente</option>
+        <option value="proteger-patrimonio">Proteger meu patrimônio pessoal</option>
+        <option value="sucessao">Planejar a sucessão da empresa</option>
+        <option value="tudo">Tudo isso junto</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="hint-box">
+    <h4>🏛️ Para que serve uma holding?</h4>
+    <ul>
+      <li><strong>Centralização:</strong> recebe dividendos das empresas operacionais — isentos de IRPF entre PJs (Lei 9.249/95 · Art. 10)</li>
+      <li><strong>Timing:</strong> distribui ao sócio quando e quanto quiser — evitando o gatilho de R$50k/mês</li>
+      <li><strong>Investimentos:</strong> aplica o caixa retido pagando até 34% (vs. IRPFM + IR aplicações na PF)</li>
+      <li><strong>Sucessão:</strong> doação de cotas com usufruto — sem inventário, com redução de ITCMD</li>
+      <li><strong>Imóveis:</strong> ganho de capital na PJ pode ser menor que PF em alguns cenários</li>
+    </ul>
+    <div class="hint-law">Lei 9.249/95 · Art. 10 · CC · Art. 1.390 · ITCMD estadual</div>
+  </div>
+
+  <div class="wiz-nav">
+    <button class="btn btn-ghost" onclick="goStep(3)">← Voltar</button>
+    <button class="btn btn-calc" onclick="calcularTudo();goStep(5)">🔬 Gerar Laudo Tributário →</button>
+  </div>
+</div>
+<!-- ══════════ STEP 5: LAUDO ══════════ -->
+<div class="panel" id="step5">
+  <div id="laudo-content">
+    <div style="text-align:center;padding:80px 0;color:var(--muted)">
+      <div style="font-size:3rem;margin-bottom:14px">📋</div>
+      <p style="font-family:var(--fd);font-size:1.1rem;color:var(--green)">Preencha as etapas anteriores</p>
+      <p style="font-size:.83rem;margin-top:6px">Clique em "Gerar Laudo" ao final da etapa 4</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer style="background:var(--ink);color:rgba(255,255,255,.4);padding:20px 40px;font-size:.69rem;text-align:center;line-height:1.7;margin-top:0">
+  <strong style="color:rgba(255,255,255,.65)">Aviso legal:</strong> Esta ferramenta tem finalidade exclusivamente educacional e informativa. Não substitui assessoria contábil, jurídica ou tributária de profissional habilitado. Embasamento: Lei 9.249/95 · Lei 9.430/96 · Lei 9.718/98 · LC 123/2006 · CGSN 140/2018 · Lei 11.033/2004 · IN RFB 1.585/2015 · Lei 15.270/2025 · Lei 8.212/91 · RIR/2018 · Decreto 8.426/2015 · Lei 7.689/88 · Lei 10.637/02 · Lei 10.833/03
+</footer>
+<script>
+// ══════ STATE ══════
+const S = {
+  regime:'', atividade:'servicos_prof', anexo:3,
+  numSocios:1, tempoEmpresa:'3-10',
+  receita:0, lucro:0, margem:0, despesas:0,
+  folha:0, numFunc:'0',
+  aplicSaldo:0, aplicRend:0,
+  patrLiq:0, capSocial:0,
+  distribuicao:0, distMensal:0, prolaboreMensal:0,
+  usaJcp:'nao',
+  rendTrib:0, rendIsento:0, aluguel:0, outrosRend:0,
+  multiEmp:'1', multiDiv:'nao',
+  imoveis:'nao', patrTotal:0,
+  herdeiros:'nao', investpj:'nao',
+  holdingAtual:'nao', objetivo:'tudo'
+};
+
+// TJLP 2026 estimada (6% a.a. aproximado)
+const TJLP = 0.06;
+const INSS_TETO_MES = 908.85;
+
+// ══════ NAVEGAÇÃO ══════
+function goStep(n) {
+  [1,2,3,4,5].forEach(i => {
+    document.getElementById('step'+i).classList.toggle('active', i===n);
+    let pt = document.getElementById('pt'+i);
+    pt.classList.toggle('active', i===n);
+    if(i<n) pt.classList.add('done'); else pt.classList.remove('done');
+    if(i<n) document.getElementById('pn'+i).textContent='✓';
+    else if(i>n) document.getElementById('pn'+i).textContent=i;
+    else document.getElementById('pn'+i).textContent=i;
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══════ REGIME ══════
+const REGIME_HINTS = {
+  simples:{text:'No Simples, você paga um único boleto (DAS) que reúne todos os impostos. A alíquota efetiva aumenta conforme seu faturamento cresce. Vantagem: simplicidade. Desvantagem: não há créditos de PIS/COFINS e a alíquota pode ser alta para serviços.',law:'LC 123/2006 · CGSN 140/2018 · Até R$4,8M/ano'},
+  presumido:{text:'No LP, a Receita presume sua margem de lucro (ex: 32% para serviços). Você paga impostos sobre essa margem — independente de qual foi seu lucro real. Bom quando sua margem real supera a presunção. PIS+COFINS simples (3,65% sobre faturamento).',law:'Lei 9.249/95 · Art. 15 · Lei 9.430/96 · Até R$78M/ano'},
+  real:{text:'No LR, os impostos incidem sobre o lucro efetivo apurado contabilmente. Mais complexo, mas permite deduções de despesas, compensação de prejuízos e uso de JCP. PIS+COFINS mais altos em alíquota (9,25%), mas com créditos sobre compras.',law:'RIR/2018 · Lei 10.637/02 · Lei 10.833/03 · Sem limite mínimo'},
+  pf:{text:'Sem PJ, toda sua renda vai para a tabela progressiva do IRPF — que chega a 27,5% sobre o excedente de R$130k/ano. Para renda acima de R$80-100k/ano, abrir uma empresa geralmente reduz a carga tributária significativamente.',law:'Lei 9.250/95 · RIR/2018 · Isenção até R$60k/ano em 2026'}
+};
+
+function pickRegime(r, el) {
+  S.regime = r;
+  document.querySelectorAll('.rcard').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  let ba = document.getElementById('bloco-atividade');
+  ba.classList.toggle('hidden', r==='pf');
+  let wa = document.getElementById('wrap-atividade');
+  let wx = document.getElementById('wrap-anexo');
+  if(r==='simples'){wa.style.display='none';wx.style.display='flex';}
+  else{wa.style.display='flex';wx.style.display='none';}
+  let h = REGIME_HINTS[r];
+  if(h){document.getElementById('hint-regime-txt').textContent=h.text;document.getElementById('hint-regime-law').textContent=h.law;}
+}
+
+// ══════ CHIPS ══════
+function toggleChip(el, key, val) {
+  el.closest('.chips').querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  const map = {'usa-jcp':'usaJcp','multi-emp':'multiEmp','multi-div':'multiDiv',
+    'imoveis':'imoveis','herdeiros':'herdeiros','investpj':'investpj',
+    'holding-atual':'holdingAtual'};
+  let k = map[key]||key;
+  S[k] = val;
+}
+
+function margem2lucro() {
+  let m = parseFloat(document.getElementById('margem').value)||0;
+  let r = parseFloat(document.getElementById('receita').value)||0;
+  if(m>0&&r>0) document.getElementById('lucro').value = Math.round(r*m/100);
+}
+
+function calcProlaboreAnual() {}
+
+function checkIRRF() {
+  let dm = parseFloat(document.getElementById('dist-mensal').value)||0;
+  let dt = parseFloat(document.getElementById('distribuicao').value)||0;
+  let el = document.getElementById('bloco-irrf-alert');
+  let vl = document.getElementById('irrf-val-alert');
+  if(dm>50000){el.style.display='block';vl.textContent=fmt(dm);}
+  else el.style.display='none';
+}
+
+function updateLiveHints(){}
+
+// ══════ TABELAS ══════
+const SIMPLES = {
+  1:{f:[180000,360000,720000,1800000,3600000,4800000,1e15],a:[4,7.3,9.5,10.7,14.3,19,30],d:[0,5940,13860,22500,87300,378000,648000]},
+  2:{f:[180000,360000,720000,1800000,3600000,4800000,1e15],a:[4.5,7.8,10,11.2,14.7,30,30],d:[0,6372,13374,24300,99180,378000,648000]},
+  3:{f:[180000,360000,720000,1800000,3600000,4800000,1e15],a:[6,11.2,13.5,16,21,23,30],d:[0,9360,17640,35640,125640,371700,632700]},
+  4:{f:[180000,360000,720000,1800000,3600000,4800000,1e15],a:[4.5,9,12,14.4,22,27,35],d:[0,8100,12420,39780,183780,828000,1404000]},
+  5:{f:[180000,360000,720000,1800000,3600000,4800000,1e15],a:[15.5,18,19.5,20.5,23,30,30],d:[0,4500,9900,17100,62100,540000,540000]}
+};
+const PRESUNCAO = {
+  comercio:{irpj:.08,csll:.12}, industria:{irpj:.08,csll:.12},
+  servicos_geral:{irpj:.32,csll:.32}, servicos_prof:{irpj:.32,csll:.32},
+  transporte_carga:{irpj:.08,csll:.12}, transporte_pass:{irpj:.16,csll:.16},
+  imobiliaria:{irpj:.08,csll:.12}, financeiro:{irpj:.32,csll:.32}
+};
+const IRPF_TAB = [
+  {lim:60000,r:0,d:0},{lim:87000,r:.075,d:4500},
+  {lim:104000,r:.15,d:11025},{lim:130000,r:.225,d:18825},
+  {lim:1e15,r:.275,d:25325}
+];
+
+const fmt = v=>'R$ '+(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtK = v=>v>=1e6?`R$ ${(v/1e6).toFixed(1).replace('.',',')}M`:v>=1e3?`R$ ${(v/1e3).toFixed(0)}k`:fmt(v);
+const pct = v=>(v||0).toFixed(1).replace('.',',')+' %';
+const n = id=>{let el=document.getElementById(id);return el?parseFloat(el.value)||0:0;};
+
+function calcIRPF(rend) {
+  if(rend<=0) return 0;
+  for(let f of IRPF_TAB) if(rend<=f.lim) return Math.max(0,rend*f.r-f.d);
+  return Math.max(0,rend*.275-25325);
+}
+function calcINSS(prolaboreAnual) {
+  let mes=prolaboreAnual/12;
+  return Math.min(mes*.11,INSS_TETO_MES)*12;
+}
+function calcIRPFM(base) {
+  if(base<=600000) return 0;
+  if(base>=1200000) return base*.10;
+  return base*((base/60000-10)/100);
+}
+function calcSimplesDAS(receita, anexo) {
+  if(receita<=0) return 0;
+  let t=SIMPLES[anexo]||SIMPLES[3];
+  let idx=t.f.length-1;
+  for(let i=0;i<t.f.length;i++){if(receita<=t.f[i]){idx=i;break;}}
+  let ef=(receita*t.a[idx]/100-t.d[idx])/receita;
+  return Math.max(0,receita*ef);
+}
+// JCP: Lucro Real. Base = PL * TJLP. Teto: 50% lucro ou 50% lucros acumulados
+function calcJCP(patrLiq, lucro) {
+  if(patrLiq<=0) return 0;
+  let jcpBase = patrLiq * TJLP;
+  let teto = Math.max(lucro*.5, 0);
+  let jcp = Math.min(jcpBase, teto);
+  return Math.max(0, jcp);
+}
+
+// ══════ COLETA DE DADOS ══════
+function coletarDados() {
+  S.atividade = document.getElementById('atividade').value||'servicos_prof';
+  S.anexo = parseInt(document.getElementById('anexo').value)||3;
+  S.numSocios = parseInt(document.getElementById('num-socios').value)||1;
+  S.receita = n('receita'); S.lucro = n('lucro');
+  if(!S.lucro && n('margem')>0) S.lucro = S.receita * n('margem')/100;
+  S.despesas = n('despesas'); S.folha = n('folha');
+  S.aplicSaldo = n('aplic-saldo'); S.aplicRend = n('aplic-rend');
+  S.patrLiq = n('patr-liq'); S.capSocial = n('cap-social');
+  S.distribuicao = n('distribuicao');
+  S.distMensal = n('dist-mensal');
+  S.prolaboreMensal = n('prolabore-mensal');
+  S.prolaboreAnual = S.prolaboreMensal * 12;
+  S.rendTrib = n('rend-trib'); S.rendIsento = n('rend-isento');
+  S.aluguel = n('aluguel'); S.outrosRend = n('outros-rend');
+  S.patrTotal = n('patr-total');
+  if(!S.regime) S.regime = 'presumido';
+  // Se lucro não informado, estimar
+  if(!S.lucro && S.receita>0) {
+    let pres = PRESUNCAO[S.atividade]||{irpj:.32};
+    S.lucro = S.receita * pres.irpj;
+  }
+}
+
+// ══════ MOTOR DE CÁLCULO ══════
+function calcRegime(regime, S) {
+  let bars=[], totalPJ=0;
+  let rec=S.receita, luc=S.lucro;
+
+  if(regime==='simples') {
+    let das=calcSimplesDAS(rec, S.anexo);
+    let ef=rec>0?das/rec*100:0;
+    bars.push({l:'DAS — Simples Nacional',law:'LC 123/2006 · Anexo '+S.anexo,
+      v:das,p:ef,cor:'#0A5F45',
+      why:`Alíquota efetiva ${pct(ef)} sobre receita de ${fmt(rec)}. Engloba IRPJ, CSLL, PIS, COFINS, CPP e ISS/IPI.`,
+      det:`Fórmula: (RBT12 × Alíq − Dedução) / RBT12. As faixas crescem com o faturamento acumulado dos 12 meses anteriores (RBT12). Acima de R$4,8M, sai do Simples obrigatoriamente.`});
+    totalPJ+=das;
+    // aplicações PJ no Simples: IR definitivo
+    if(S.aplicRend>0){
+      let ir=S.aplicRend*.175;
+      bars.push({l:'IR aplicações PJ (retido definitivo)',law:'Lei 11.033/2004 · Tabela regressiva',
+        v:ir,p:rec>0?ir/rec*100:0,cor:'#1A7A4A',
+        why:`No Simples, IR retido na fonte pelo banco é definitivo. Estimado 17,5% (prazo médio ~2 anos).`,
+        det:`Tabela: 22,5% até 180d · 20% até 360d · 17,5% até 720d · 15% acima de 720d.`});
+      totalPJ+=ir;
+    }
+  } else if(regime==='presumido') {
+    let pres=PRESUNCAO[S.atividade]||{irpj:.32,csll:.32};
+    let pis=rec*.0065, cof=rec*.03;
+    bars.push({l:'PIS cumulativo',law:'Lei 9.718/98 · 0,65% s/ receita',v:pis,p:rec>0?pis/rec*100:0,cor:'#1E5A7A',why:`0,65% sobre ${fmt(rec)}. Sem créditos de compras.`,det:`No LP, o PIS é cumulativo: sem aproveitamento de créditos sobre insumos e compras. Mais simples, mas pode ser desvantajoso para empresas com alto volume de compras.`});
+    bars.push({l:'COFINS cumulativa',law:'Lei 9.718/98 · 3% s/ receita',v:cof,p:rec>0?cof/rec*100:0,cor:'#2A6A8A',why:`3% sobre ${fmt(rec)}. PIS+COFINS = 3,65% do faturamento.`,det:`Regime cumulativo: sem créditos de entrada. No LR, COFINS é 7,6% com créditos.`});
+    totalPJ+=pis+cof;
+    let bIRPJ=rec*pres.irpj, irpj=bIRPJ*.15, adic=Math.max(0,(bIRPJ-240000)*.10);
+    let bCSLL=rec*pres.csll, csll=bCSLL*.09;
+    bars.push({l:`IRPJ 15% (presunção ${pres.irpj*100}%)`,law:'Lei 9.249/95 · Art. 15',v:irpj,p:rec>0?irpj/rec*100:0,cor:'#6A3A9A',why:`Base presumida: ${pres.irpj*100}% × ${fmt(rec)} = ${fmt(bIRPJ)}. IRPJ = 15% = ${fmt(irpj)}.`,det:`A presunção varia: 8% comércio/ind, 16% transp.passageiros, 32% serviços. É favorável quando sua margem real supera a presunção.`});
+    if(adic>0){bars.push({l:'Adicional IRPJ 10%',law:'Lei 9.249/95 · Art. 3º §1º',v:adic,p:rec>0?adic/rec*100:0,cor:'#8A4AB0',why:`Lucro presumido ${fmt(bIRPJ)} > R$240k/ano. Adicional: 10% × ${fmt(bIRPJ-240000)} = ${fmt(adic)}.`,det:`Incide sobre o excedente de R$20k/mês. Aumenta a carga para empresas maiores no LP.`});totalPJ+=adic;}
+    bars.push({l:`CSLL 9% (presunção ${pres.csll*100}%)`,law:'Lei 7.689/88 · 9%',v:csll,p:rec>0?csll/rec*100:0,cor:'#5A3A8A',why:`Base CSLL: ${pres.csll*100}% × ${fmt(rec)} = ${fmt(bCSLL)}. CSLL = 9% = ${fmt(csll)}.`,det:`CSLL: Contribuição Social sobre o Lucro Líquido. Destinada à seguridade social.`});
+    totalPJ+=irpj+csll;
+    if(S.aplicRend>0){let ir=S.aplicRend*.34;bars.push({l:'IRPJ+CSLL aplicações PJ (até 34%)',law:'Lei 9.430/96 · Art. 25',v:ir,p:rec>0?ir/rec*100:0,cor:'#3A7AAA',why:`Rendimentos da PJ entram na base do LP como receita. Carga: até 34%. IR retido pelo banco é compensado.`,det:`Regime de caixa: tributado no resgate. No LP não há PIS/COFINS sobre receitas financeiras — diferente do LR.`});totalPJ+=ir;}
+  } else if(regime==='real') {
+    let pis=rec*.0165, cof=rec*.076;
+    bars.push({l:'PIS não cumulativo',law:'Lei 10.637/02 · 1,65% − créditos',v:pis,p:rec>0?pis/rec*100:0,cor:'#1E5A7A',why:`1,65% bruto. Créditos sobre insumos e compras reduzem o valor real.`,det:`Créditos: 1,65% sobre compras de insumos, mercadorias, energia, aluguéis. O valor líquido depende do perfil de compras da empresa.`});
+    bars.push({l:'COFINS não cumulativa',law:'Lei 10.833/03 · 7,6% − créditos',v:cof,p:rec>0?cof/rec*100:0,cor:'#2A6A8A',why:`7,6% bruto. Créditos abatíveis sobre compras e insumos.`,det:`Mesma lógica: empresas com alto volume de compras aproveitam créditos e reduzem o custo efetivo.`});
+    totalPJ+=pis+cof;
+    let irpj=luc*.15, adic=Math.max(0,(luc-240000)*.10), csll=luc*.09;
+    bars.push({l:'IRPJ 15% sobre lucro real',law:'Lei 9.249/95 · Art. 3º · RIR/2018',v:irpj,p:rec>0?irpj/rec*100:0,cor:'#6A3A9A',why:`15% sobre lucro real de ${fmt(luc)}. Base = resultado contábil ajustado.`,det:`Ajustes: adições (multas, despesas não dedutíveis, JCP excedente). Exclusões (dividendos recebidos, depreciação acelerada, JCP nos limites legais).`});
+    if(adic>0){bars.push({l:'Adicional IRPJ 10%',law:'Lei 9.249/95 · Art. 3º §1º',v:adic,p:rec>0?adic/rec*100:0,cor:'#8A4AB0',why:`Lucro ${fmt(luc)} > R$240k/ano. Adicional: 10% × ${fmt(luc-240000)} = ${fmt(adic)}.`,det:`Mesmo critério do LP: excedente a R$20k/mês.`});totalPJ+=adic;}
+    bars.push({l:'CSLL 9% sobre lucro real',law:'Lei 7.689/88 · 9%',v:csll,p:rec>0?csll/rec*100:0,cor:'#5A3A8A',why:`9% sobre lucro real de ${fmt(luc)}.`,det:`No LR, base da CSLL = lucro real com ajustes específicos (podem diferir do IRPJ).`});
+    totalPJ+=irpj+csll;
+    if(S.aplicRend>0){let ir=S.aplicRend*.3865;bars.push({l:'IRPJ+CSLL+PIS+COFINS aplicações PJ',law:'Decreto 8.426/2015 · PIS 0,65%+COFINS 4%',v:ir,p:rec>0?ir/rec*100:0,cor:'#3A7AAA',why:`No LR: IRPJ+CSLL (34%) + PIS (0,65%) + COFINS (4%) = até 38,65%. Maior carga entre os regimes.`,det:`Decreto 8.426/2015 restabeleceu PIS/COFINS sobre receitas financeiras no LR. Alíquotas: PIS 0,65% e COFINS 4%.`});totalPJ+=ir;}
+  } else if(regime==='pf') {
+    let rendTot=S.outrosRend+S.prolaboreAnual+S.rendTrib;
+    let inss=calcINSS(S.prolaboreAnual);
+    let irpf=calcIRPF(rendTot-inss);
+    bars.push({l:'INSS autônomo/contribuinte individual',law:'Lei 8.212/91 · 11% (opção) ou 20%',v:inss,p:rendTot>0?inss/rendTot*100:0,cor:'#0A5F45',why:`INSS 11% sobre renda de trabalho, teto R$908,85/mês. Anual: ${fmt(inss)}.`,det:`Autônomo pode optar por 11% (com restrições) ou 20% (completo). Empresas que contratam PF autônoma retêm 11%.`});
+    bars.push({l:'IRPF tabela progressiva 2026',law:'Lei 9.250/95 · Isenção até R$60k/ano',v:irpf,p:rendTot>0?irpf/rendTot*100:0,cor:'#6A3A9A',why:`Tabela progressiva sobre ${fmt(rendTot-inss)}. Isenção total até R$60k/ano.`,det:`Faixas 2026: 0% até R$60k · 7,5% até R$87k · 15% até R$104k · 22,5% até R$130k · 27,5% acima.`});
+    totalPJ+=inss+irpf;
+    if(S.rendTrib>0){let ir=S.rendTrib*.175;bars.push({l:'IR aplicações (retido na fonte)',law:'Lei 11.033/2004 · Regressivo 15–22,5%',v:ir,p:rendTot>0?ir/rendTot*100:0,cor:'#3A7AAA',why:`IR regressivo sobre ${fmt(S.rendTrib)} em aplicações tributáveis. Estimado 17,5%.`,det:`Alíquota decresce com o prazo: 22,5% até 180d, 20% até 360d, 17,5% até 720d, 15% acima de 720d.`});totalPJ+=ir;}
+  }
+  return {bars, totalPJ};
+}
+
+function calcPF(S) {
+  let inssV = calcINSS(S.prolaboreAnual);
+  let irpfPL = calcIRPF(S.prolaboreAnual - inssV);
+  let irrfDiv = S.distMensal>50000 ? S.distribuicao*.10 : 0;
+  let basePFM = S.distribuicao + S.prolaboreAnual + S.rendTrib + S.aluguel + S.outrosRend;
+  let irpfmBruto = calcIRPFM(basePFM);
+  let irpfmLiq = Math.max(0, irpfmBruto - irrfDiv - irpfPL);
+  let irAlicPF = S.rendTrib*.175;
+
+  let bars=[], totalPF=0;
+  if(S.regime!=='pf'){
+    if(S.prolaboreAnual>0){
+      bars.push({l:'INSS sobre pró-labore',law:'Lei 8.212/91 · 11% teto R$908,85/mês',v:inssV,p:S.receita>0?inssV/S.receita*100:0,cor:'#334155',why:`INSS 11% sobre pró-labore de ${fmt(S.prolaboreAnual)}/ano, teto previdenciário.`,det:`Sócio administrador: obrigação de pró-labore + INSS. No Simples, o CPP dos funcionários está no DAS, mas o INSS do sócio é separado.`});totalPF+=inssV;
+      if(irpfPL>0){bars.push({l:'IRPF sobre pró-labore',law:'Lei 9.250/95 · Tabela progressiva 2026',v:irpfPL,p:S.receita>0?irpfPL/S.receita*100:0,cor:'#7C3AED',why:`Tabela progressiva sobre pró-labore líquido de ${fmt(S.prolaboreAnual-inssV)}.`,det:`Em 2026, isenção total até R$60k/ano. Pró-labore dentro da faixa isenta = zero IRPF.`});totalPF+=irpfPL;}
+    }
+    if(irrfDiv>0){bars.push({l:'IRRF dividendos 10% (gatilho R$50k/mês)',law:'Lei 15.270/2025 · Art. 6º-A',v:irrfDiv,p:S.receita>0?irrfDiv/S.receita*100:0,cor:'#B45309',why:`Distribuição mensal de ${fmt(S.distMensal)} > R$50k. IRRF de 10% sobre ${fmt(S.distribuicao)} = ${fmt(irrfDiv)}. Compensável na DIRPF.`,det:`O IRRF é retido pela empresa e recolhido via DARF. O sócio recebe líquido. É antecipação do IRPF, compensável na declaração anual.`});totalPF+=irrfDiv;}
+    if(S.rendTrib>0){bars.push({l:'IR aplicações PF (retido na fonte)',law:'Lei 11.033/2004 · Regressivo',v:irAlicPF,p:S.receita>0?irAlicPF/S.receita*100:0,cor:'#1D4ED8',why:`IR sobre ${fmt(S.rendTrib)} em CDB/fundos tributáveis. Est. 17,5%.`,det:`Tabela regressiva por prazo. Para alta renda, LCI/LCA/CRI/CRA isentos são mais eficientes — ficam fora do IRPFM também.`});totalPF+=irAlicPF;}
+    if(irpfmLiq>0){bars.push({l:'IRPFM — Tributação mínima alta renda',law:'Lei 15.270/2025 · Art. 16-A · DIRPF 2027',v:irpfmLiq,p:S.receita>0?irpfmLiq/S.receita*100:0,cor:'#C0392B',why:`Renda total PF ${fmt(basePFM)} > R$600k. IRPFM bruto: ${fmt(irpfmBruto)}. Menos IR pago: ${fmt(irrfDiv+irpfPL+irAlicPF)}. Saldo: ${fmt(irpfmLiq)}.`,det:`Apurado na DIRPF 2027. Rendimentos isentos (LCI/LCA/FII/poupança) ficam fora da base. É um "piso mínimo" de tributação, não um imposto adicional se a carga já for >= 10%.`});totalPF+=irpfmLiq;}
+  }
+  return {bars, totalPF, inssV, irpfPL, irrfDiv, basePFM, irpfmBruto, irpfmLiq, irAlicPF};
+}
+
+// JCP: cálculo completo
+function calcJCPCompleto(S) {
+  if(S.regime!=='real' || S.patrLiq<=0) return null;
+  let jcpBruto = calcJCP(S.patrLiq, S.lucro);
+  if(jcpBruto<=0) return null;
+  let irrfJCP = jcpBruto*.175; // 17,5% IRRF
+  let economiaIRPJ = jcpBruto * .34; // dedução base IRPJ+CSLL
+  let custo = irrfJCP;
+  let beneficio = economiaIRPJ;
+  let liquido = beneficio - custo;
+  return {jcpBruto, irrfJCP, economiaIRPJ, liquido};
+}
+
+// Comparativo de regimes
+function calcTodosRegimes(S) {
+  let regimes=['simples','presumido','real','pf'];
+  return regimes.map(r=>{
+    let Sc = Object.assign({},S,{regime:r});
+    let pj=calcRegime(r,Sc);
+    let pf=calcPF(Sc);
+    let tot=pj.totalPJ+pf.totalPF;
+    let rec=S.receita||S.prolaboreAnual||1;
+    return {regime:r,pj:pj.totalPJ,pf:pf.totalPF,tot,pct:tot/rec*100,
+      nome:{simples:'Simples Nacional',presumido:'Lucro Presumido',real:'Lucro Real',pf:'Pessoa Física'}[r]};
+  }).sort((a,b)=>a.tot-b.tot);
+}
+
+// Scoring holding
+function calcHolding(S, irrfDiv, irpfmLiq) {
+  let sc=[], tot=0;
+  let push=(t,pts,max,v,msg,law)=>{sc.push({t,pts,max,v,msg,law});tot+=pts;};
+  // Distribuição
+  push('Volume de distribuição',S.distribuicao>600000?3:S.distribuicao>200000?2:0,3,
+    S.distribuicao>600000?'pos':S.distribuicao>200000?'neutral':'neg',
+    S.distribuicao>600000?`${fmt(S.distribuicao)}/ano — nível onde holding reduz IRRF e IRPFM significativamente.`:
+    S.distribuicao>200000?`${fmt(S.distribuicao)}/ano — benefício depende da estrutura.`:
+    `${fmt(S.distribuicao)}/ano — custo da holding pode superar o benefício.`,
+    'Lei 15.270/2025 · Art. 6º-A');
+  // Múltiplas empresas
+  push('Múltiplas empresas',S.multiEmp!=='1'?3:0,3,S.multiEmp!=='1'?'pos':'neg',
+    S.multiEmp!=='1'?'Holding consolida dividendos entre empresas — isentos de IRPF entre PJs.':'Somente uma empresa — ganho operacional menor.',
+    'Lei 9.249/95 · Art. 10');
+  // Imóveis
+  push('Imóveis no CPF',S.imoveis!=='nao'?2:0,2,S.imoveis!=='nao'?'pos':'neg',
+    S.imoveis!=='nao'?'Imóveis em holding: ganho de capital menor, facilitam sucessão via cotas.':'Sem imóveis no CPF — critério neutro.',
+    'Lei 9.249/95 · Art. 22');
+  // Sucessão
+  push('Planejamento sucessório',S.herdeiros==='sim'?2:S.herdeiros==='futuro'?1:0,2,
+    S.herdeiros==='sim'?'pos':S.herdeiros==='futuro'?'neutral':'neg',
+    S.herdeiros==='sim'?'Doação de cotas com usufruto: sucessão sem inventário, economia de ITCMD.':
+    S.herdeiros==='futuro'?'Planejamento preventivo é mais barato que inventário.':'Sem herdeiros identificados.',
+    'CC Art. 1.390 · ITCMD estadual');
+  // Investimento PJ
+  push('Investimentos via PJ',S.investpj==='sim'?2:S.investpj==='parte'?1:0,2,
+    S.investpj==='sim'?'pos':S.investpj==='parte'?'neutral':'neg',
+    S.investpj==='sim'?'Holding como veículo de investimento: 34% vs IRPFM+IR PF.':'Sem interesse em investir via PJ.',
+    'Lei 9.430/96 · IRPJ+CSLL 34%');
+  // IRPFM ativo
+  push('Exposição ao IRPFM',irpfmLiq>50000?3:irpfmLiq>0?1:0,3,
+    irpfmLiq>50000?'pos':irpfmLiq>0?'neutral':'neg',
+    irpfmLiq>50000?`IRPFM de ${fmt(irpfmLiq)} — holding reduz retendo lucro na PJ.`:
+    irpfmLiq>0?`IRPFM de ${fmt(irpfmLiq)} — moderado, holding pode neutralizar.`:
+    'IRPFM não ativo com os valores informados.',
+    'Lei 15.270/2025 · Art. 16-A');
+  return {sc, tot, max:15};
+}
+</script>
+<script>
+// ══════ RENDER LAUDO ══════
+function calcularTudo() {
+  coletarDados();
+  let pjResult = calcRegime(S.regime, S);
+  let pfResult = calcPF(S);
+  let {bars:barsPJ, totalPJ} = pjResult;
+  let {bars:barsPF, totalPF, inssV, irpfPL, irrfDiv, basePFM, irpfmBruto, irpfmLiq, irAlicPF} = pfResult;
+  let allBars = [...barsPJ, ...barsPF];
+  let totalGeral = totalPJ + totalPF;
+  let rec = S.receita || S.prolaboreAnual || 1;
+  let maxBar = Math.max(...allBars.map(b=>b.v),1);
+
+  let jcp = calcJCPCompleto(S);
+  let todos = calcTodosRegimes(S);
+  let melhorRegime = todos[0];
+  let regimeAtualRank = todos.findIndex(r=>r.regime===S.regime)+1;
+  let holding = calcHolding(S, irrfDiv, irpfmLiq);
+  let holdingPct = holding.tot/holding.max;
+
+  // Elisão fiscal: calcular recomendações
+  // 1. JCP disponível?
+  let recJCP = jcp && S.regime==='real';
+  // 2. Regime ideal
+  let recMudaRegime = melhorRegime.regime !== S.regime && (totalGeral - melhorRegime.tot) > 5000;
+  let econRegime = recMudaRegime ? (totalGeral - melhorRegime.tot) : 0;
+  // 3. Otimizar pró-labore (mínimo legal = 1 salário mínimo)
+  let prolaboreIdeal = Math.min(S.prolaboreAnual, 15600); // R$1.300/mês (SM 2026 est.)
+  let econProlabore = S.prolaboreAnual>prolaboreIdeal ? calcINSS(S.prolaboreAnual-prolaboreIdeal)+calcIRPF(S.prolaboreAnual-prolaboreIdeal-calcINSS(S.prolaboreAnual-prolaboreIdeal)) : 0;
+  // 4. Migrar CDB para LCI (fora do IRPFM)
+  let econLCI = basePFM>600000 && S.rendTrib>0 ? calcIRPFM(basePFM)-calcIRPFM(basePFM-S.rendTrib) : 0;
+  // 5. Reduzir distribuição mensal abaixo de R$50k
+  let econIRRF = irrfDiv;
+  // 6. Holding: IRRF+IRPFM
+  let econHolding = irrfDiv*.7 + irpfmLiq*.8 - 18000;
+  if(econHolding<0) econHolding=0;
+  // 7. JCP economia
+  let econJCP = jcp ? jcp.liquido : 0;
+
+  let totalEconomiaPotencial = econRegime + econProlabore + econLCI + econIRRF*.7 + econJCP;
+
+  // ── GERA HTML DO LAUDO ──
+  let nomeRegime={simples:'Simples Nacional',presumido:'Lucro Presumido',real:'Lucro Real',pf:'Pessoa Física'};
+  let rName = nomeRegime[S.regime]||'Não definido';
+
+  let html = `
+    <div class="laudo-header">
+      <div class="lh-eye">Laudo Tributário · ${new Date().toLocaleDateString('pt-BR')} · Diagnóstico completo</div>
+      <div class="lh-title">Diagnóstico: ${rName}</div>
+      <div class="lh-sub">Análise completa de impostos, elisão fiscal e estrutura ideal de distribuição</div>
+      <div class="lh-chips">
+        <span class="lh-chip">Receita: ${fmtK(S.receita)}</span>
+        <span class="lh-chip">Lucro: ${fmtK(S.lucro)}</span>
+        <span class="lh-chip">Distribuição: ${fmtK(S.distribuicao)}</span>
+        <span class="lh-chip ${basePFM>600000?'warn':'ok'}">${basePFM>600000?'⚠ IRPFM ativo':'✓ IRPFM não ativo'}</span>
+        <span class="lh-chip ${S.distMensal>50000?'warn':'ok'}">${S.distMensal>50000?'⚠ IRRF ativo':'✓ Abaixo do gatilho IRRF'}</span>
+        <span class="lh-chip">Carga total: ${pct(totalGeral/rec*100)}</span>
+      </div>
+    </div>
+
+    <div class="sum-grid">
+      <div class="scard"><div class="sc-lbl">Imposto PJ</div><div class="sc-val red">${fmt(totalPJ)}</div><div class="sc-sub">${pct(totalPJ/rec*100)} da receita</div></div>
+      <div class="scard"><div class="sc-lbl">Imposto sócio (PF)</div><div class="sc-val red">${fmt(totalPF)}</div><div class="sc-sub">IRRF + IRPFM + INSS</div></div>
+      <div class="scard"><div class="sc-lbl">Carga total PJ+PF</div><div class="sc-val big">${fmt(totalGeral)}</div><div class="sc-sub">${pct(totalGeral/rec*100)} da receita</div></div>
+      <div class="scard"><div class="sc-lbl">Economia potencial</div><div class="sc-val" style="color:var(--green)">${fmt(totalEconomiaPotencial)}</div><div class="sc-sub">Com as recomendações abaixo</div></div>
+    </div>
+
+    ${S.distMensal>50000?`<div class="alert amber show">⚠️ <strong>IRRF ativo:</strong> Distribuição de ${fmt(S.distMensal)}/mês retém 10% (${fmt(irrfDiv)}/ano). Veja como eliminar esse custo na recomendação de distribuição abaixo.</div>`:''}
+    ${basePFM>600000?`<div class="alert red show">⚠️ <strong>IRPFM ativo:</strong> Renda total de ${fmt(basePFM)}/ano gera imposto mínimo de ${fmt(irpfmLiq)} a declarar em 2027. Estratégias de elisão disponíveis abaixo.</div>`:''}
+    ${S.rendIsento>0?`<div class="alert green show">✓ <strong>Aplicações isentas detectadas:</strong> ${fmt(S.rendIsento)} em LCI/LCA/FII fora da base do IRPFM — boa prática já em uso.</div>`:''}
+
+    <!-- ──────── CASCATA ──────── -->
+    <div class="card-section">
+      <div class="cs-title">Cascata tributária — detalhamento completo</div>
+      <div class="cs-sub">Clique em "ver detalhe" para entender a base legal e mecânica de cada tributo</div>
+      ${allBars.map((b,i)=>`
+        <div class="ci">
+          <div class="ci-top">
+            <span class="ci-name">${b.l}</span>
+            <button class="ci-law-btn" onclick="toggleDet('cd${i}')">📜 ${b.law} — ver detalhe</button>
+          </div>
+          <div class="ci-row">
+            <div class="ci-track"><div class="ci-fill" style="background:${b.cor}" data-w="${(b.v/maxBar*100).toFixed(1)}"></div></div>
+            <span class="ci-amt">${fmt(b.v)}</span>
+            <span class="ci-pct">${pct(b.p)}</span>
+          </div>
+          <div class="ci-why">${b.why}</div>
+          <div class="ci-detail" id="cd${i}">${b.det}</div>
+        </div>
+      `).join('')}
+      <div class="cas-total">
+        <span class="cas-total-lbl">Total de impostos (PJ + sócio PF)</span>
+        <span class="cas-total-val">${fmt(totalGeral)} · ${pct(totalGeral/rec*100)}</span>
+      </div>
+    </div>
+
+    <!-- ──────── COMPARATIVO ──────── -->
+    <div class="card-section">
+      <div class="cs-title">Comparativo de regimes — qual paga menos com seus números</div>
+      <div class="cs-sub">Simulação dos 4 regimes com os mesmos dados financeiros informados. Carga total = impostos PJ + impostos do sócio.</div>
+      <div style="overflow-x:auto">
+        <table class="ctable">
+          <thead><tr><th>Regime</th><th>Imposto PJ</th><th>Imposto Sócio</th><th>Total</th><th>% Receita</th><th>Diff. vs atual</th></tr></thead>
+          <tbody>
+            ${todos.map((r,i)=>`
+              <tr class="${r.regime===S.regime?'hl':''}">
+                <td>${r.nome}${r.regime===S.regime?`<span class="bdg bdg-blue">atual</span>`:''}${i===0?`<span class="bdg bdg-green">menor carga</span>`:''}</td>
+                <td class="mono">${fmt(r.pj)}</td>
+                <td class="mono">${fmt(r.pf)}</td>
+                <td class="mono ${i===0?'best':''}">${fmt(r.tot)}</td>
+                <td class="mono">${pct(r.pct)}</td>
+                <td class="mono" style="color:${r.tot<totalGeral?'var(--green)':r.tot>totalGeral?'var(--red)':'var(--muted)'}">
+                  ${r.regime===S.regime?'—':r.tot<totalGeral?'− '+fmt(totalGeral-r.tot):'+ '+fmt(r.tot-totalGeral)}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════ LAUDO FINAL ══════════ -->
+    <div class="laudo-section">
+      <div class="laudo-title-bar">
+        <div class="lt-icon">🎯</div>
+        <div><div class="lt-title">Plano de Elisão Fiscal</div><div class="lt-sub">Recomendações concretas ordenadas por impacto. Elisão = redução legal de impostos, sem riscos.</div></div>
+      </div>
+
+      <!-- REC 1: REGIME IDEAL -->
+      <div class="rec-card">
+        <div class="rec-header ${recMudaRegime?'green-h':'dark-h'}">
+          <div class="rec-h-left">
+            <div class="rec-num">Recomendação 01 · Regime tributário</div>
+            <div class="rec-htitle">${recMudaRegime?`Migrar para ${melhorRegime.nome}`:`${rName} já é o regime ideal`}</div>
+            <div class="rec-hdesc">${recMudaRegime?`Seu regime atual (${rName}) gera ${fmt(econRegime)} a mais por ano do que o ${melhorRegime.nome} com os mesmos dados.`:`Com seus números, o ${rName} é o regime de menor carga tributária total. Nenhuma migração é vantajosa agora.`}</div>
+          </div>
+          ${recMudaRegime?`<div class="rec-h-badge"><div class="rbv">− ${fmt(econRegime)}</div><div class="rbl">economia/ano estimada</div></div>`:`<div class="rec-h-badge"><div class="rbv">✓</div><div class="rbl">regime ideal</div></div>`}
+        </div>
+        <div class="rec-body">
+          <div class="scenario-grid">
+            <div class="scen scen-atual">
+              <div class="scen-label">❌ Situação atual</div>
+              <div class="scen-val">${fmt(totalGeral)}/ano</div>
+              <ul class="scen-items"><li>Regime: ${rName}</li><li>Carga: ${pct(totalGeral/rec*100)}</li><li>${recMudaRegime?'Não é o regime mais eficiente':'Regime adequado ao perfil'}</li></ul>
+            </div>
+            <div class="scen scen-ideal">
+              <div class="scen-label">✅ Situação recomendada</div>
+              <div class="scen-val">${fmt(melhorRegime.tot)}/ano</div>
+              <ul class="scen-items"><li>Regime: ${melhorRegime.nome}</li><li>Carga: ${pct(melhorRegime.pct)}</li><li>${recMudaRegime?`Economia de ${fmt(econRegime)}/ano`:'Manutenção do regime atual'}</li></ul>
+            </div>
+          </div>
+          ${recMudaRegime?`<div class="economy-banner"><div><div class="eb-left">Economia anual estimada com a migração de regime</div><div class="eb-law">Validar com seu contador — simulação simplificada</div></div><div class="eb-val">− ${fmt(econRegime)}/ano</div></div>`:''}
+          <div class="action-steps">
+            ${recMudaRegime?`
+            <div class="astep"><div class="astep-n">1</div><div class="astep-t">Simulação formal</div><div class="astep-d">Peça ao seu contador uma simulação detalhada com suas despesas reais para confirmar a vantagem.</div></div>
+            <div class="astep"><div class="astep-n">2</div><div class="astep-t">Opção em janeiro</div><div class="astep-d">A mudança de regime é feita em janeiro de cada ano (ou na abertura da empresa). Não pode ser feita no meio do ano.</div><div class="astep-law">Lei 9.430/96 · Art. 26 · LC 123/2006 · Art. 16</div></div>
+            <div class="astep"><div class="astep-n">3</div><div class="astep-t">Atenção aos limites</div><div class="astep-d">Simples: limite R$4,8M/ano. LP: limite R$78M/ano. Verifique se você se enquadra antes de optar.</div></div>`:`
+            <div class="astep"><div class="astep-n">✓</div><div class="astep-t">Regime mantido</div><div class="astep-d">Revisite anualmente conforme o faturamento evolui — um regime pode se tornar mais vantajoso em outros cenários.</div></div>
+            <div class="astep"><div class="astep-n">📊</div><div class="astep-t">Monitorar margem</div><div class="astep-d">Se a margem real cair abaixo da presunção (LP) ou o faturamento crescer muito (Simples), revisar pode gerar economia.</div></div>
+            <div class="astep"><div class="astep-n">📋</div><div class="astep-t">Revisão anual</div><div class="astep-d">Faça uma simulação a cada dezembro para o ano seguinte, com seu contador, usando os números reais do ano.</div></div>`}
+          </div>
+        </div>
+      </div>
+
+      <!-- REC 2: DISTRIBUIÇÃO ──────── -->
+      <div class="rec-card">
+        <div class="rec-header blue-h">
+          <div class="rec-h-left">
+            <div class="rec-num">Recomendação 02 · Forma de distribuição de lucros</div>
+            <div class="rec-htitle">Como distribuir dinheiro da empresa com menos imposto</div>
+            <div class="rec-hdesc">Dividendo, pró-labore e JCP têm cargas muito diferentes. A combinação certa pode eliminar o IRRF e reduzir o IRPFM.</div>
+          </div>
+          <div class="rec-h-badge"><div class="rbv">− ${fmt(econIRRF+econProlabore)}</div><div class="rbl">potencial/ano</div></div>
+        </div>
+        <div class="rec-body">
+          <table class="ctable" style="margin-bottom:14px">
+            <thead><tr><th>Forma</th><th>Carga sobre quem recebe</th><th>Vantagem</th><th>Desvantagem</th><th>Recomendado?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Dividendo</strong></td><td class="mono">0% (até R$50k/mês por PJ)<br>10% IRRF acima disso</td><td>Isento abaixo do gatilho; sem INSS</td><td>Acima de R$50k/mês: IRRF de 10% sobre o total</td><td><span class="bdg bdg-green">✓ Principal forma</span></td></tr>
+              <tr><td><strong>Pró-labore mínimo</strong></td><td class="mono">INSS 11% + IRPF até 27,5%</td><td>Obrigatório para sócio ativo; computa benefício INSS</td><td>Custo elevado — carga pode superar 30%</td><td><span class="bdg bdg-gold">Minimizar</span></td></tr>
+              <tr class="${recJCP?'hl':''}"><td><strong>JCP (Juros s/ Capital Próprio)</strong></td><td class="mono">17,5% IRRF (sócio PF)<br>Deduz IRPJ+CSLL na PJ</td><td>Só no Lucro Real: dedução de 34% no PJ + 17,5% no PF = ganho líquido</td><td>Somente no Lucro Real; exige PL relevante; TJLP limita a base</td><td>${recJCP?`<span class="bdg bdg-green">✓ Usar agora</span>`:`<span class="bdg" style="background:var(--bg3);color:var(--muted)">Não disponível</span>`}</td></tr>
+              <tr><td><strong>Retenção do lucro</strong></td><td class="mono">0% (nenhuma retirada)</td><td>Zero imposto PF; PJ investe e paga só 34% sobre rendimentos</td><td>Dinheiro fica preso na PJ; tributação ao distribuir futuramente</td><td><span class="bdg bdg-gold">Considerar parcialmente</span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="scenario-grid">
+            <div class="scen scen-atual">
+              <div class="scen-label">❌ Distribuição atual</div>
+              <div class="scen-val">${fmt(S.distribuicao)}/ano</div>
+              <ul class="scen-items">
+                <li>Pró-labore: ${fmt(S.prolaboreAnual)}/ano</li>
+                <li>Dividendo: ${fmt(S.distribuicao)}/ano</li>
+                <li>${S.distMensal>50000?`IRRF: ${fmt(irrfDiv)}/ano (gatilho ativo)`:'Abaixo do gatilho IRRF'}</li>
+                <li>Pró-labore INSS+IRPF: ${fmt(inssV+irpfPL)}</li>
+              </ul>
+            </div>
+            <div class="scen scen-ideal">
+              <div class="scen-label">✅ Distribuição recomendada</div>
+              <div class="scen-val">${fmt(S.distribuicao+S.prolaboreAnual)}/ano (mesmo total)</div>
+              <ul class="scen-items">
+                <li>Pró-labore mínimo: ${fmt(prolaboreIdeal)}/ano ${S.prolaboreAnual>prolaboreIdeal?'(reduzir)':''}</li>
+                <li>Dividendo até R$50k/mês: ${fmt(Math.min(600000,S.distribuicao))}</li>
+                ${S.distribuicao>600000?`<li>Excedente: reter na PJ e investir</li>`:''}
+                ${recJCP&&jcp?`<li>JCP: distribuir ${fmt(jcp.jcpBruto)} (17,5% IRRF)</li>`:''}
+                <li>IRRF: ${fmt(0)} (evitado)</li>
+              </ul>
+            </div>
+          </div>
+
+          ${econIRRF>0?`<div class="economy-banner"><div><div class="eb-left">Eliminando o IRRF mantendo distribuição mensal abaixo de R$50k</div><div class="eb-law">Lei 15.270/2025 · Art. 6º-A — gatilho por empresa, não somado</div></div><div class="eb-val">− ${fmt(econIRRF)}/ano</div></div>`:''}
+          ${recJCP&&jcp?`<div class="economy-banner" style="margin-top:10px"><div><div class="eb-left">Economia com JCP: dedução de ${fmt(jcp.economiaIRPJ)} no IRPJ/CSLL, IRRF de ${fmt(jcp.irrfJCP)} no sócio</div><div class="eb-law">Lei 9.249/95 · Art. 9º · TJLP 6% a.a. estimada</div></div><div class="eb-val">+ ${fmt(jcp.liquido)}/ano</div></div>`:''}
+
+          <div class="action-steps">
+            <div class="astep"><div class="astep-n">1</div><div class="astep-t">Calibrar pró-labore</div><div class="astep-d">Mantenha o pró-labore próximo ao mínimo necessário para o benefício previdenciário desejado. Sobre o excedente, use dividendo — sem INSS e sem IRPF (dentro do limite).</div><div class="astep-law">IN RFB 971/2009 · Lei 8.212/91</div></div>
+            ${S.distMensal>50000?`<div class="astep"><div class="astep-n">2</div><div class="astep-t">Distribuir em parcelas abaixo de R$50k</div><div class="astep-d">O gatilho é por mês. Distribua em meses diferentes para manter cada retirada abaixo de R$50.001. Zera o IRRF de ${fmt(irrfDiv)}/ano.</div><div class="astep-law">Lei 15.270/2025 · Art. 6º-A</div></div>`:`<div class="astep"><div class="astep-n">2</div><div class="astep-t">Controle mensal</div><div class="astep-d">Você está abaixo do gatilho de R$50k/mês. Continue monitorando — se a distribuição crescer, revisar o timing para evitar o IRRF.</div></div>`}
+            ${recJCP?`<div class="astep"><div class="astep-n">3</div><div class="astep-t">Implementar JCP</div><div class="astep-d">No Lucro Real, distribua ${fmt(jcp?.jcpBruto||0)} como JCP. A empresa deduz na base do IRPJ/CSLL; o sócio paga apenas 17,5% IRRF. Ganho líquido: ${fmt(jcp?.liquido||0)}.</div><div class="astep-law">Lei 9.249/95 · Art. 9º · IRRF 17,5% (PLP 128/2025)</div></div>`:`<div class="astep"><div class="astep-n">3</div><div class="astep-t">JCP (Lucro Real)</div><div class="astep-d">JCP só está disponível no Lucro Real. Se migrar de regime, avalie o JCP — com PL relevante, pode gerar economia de 34% no IRPJ/CSLL da PJ.</div><div class="astep-law">Lei 9.249/95 · Art. 9º · Só no Lucro Real</div></div>`}
+          </div>
+        </div>
+      </div>
+
+      <!-- REC 3: ELISÃO PJ ──────── -->
+      <div class="rec-card">
+        <div class="rec-header gold-h">
+          <div class="rec-h-left">
+            <div class="rec-num">Recomendação 03 · Redução de imposto na empresa (PJ)</div>
+            <div class="rec-htitle">Como pagar menos imposto dentro da empresa</div>
+            <div class="rec-hdesc">Estratégias legais para reduzir IRPJ, CSLL, PIS e COFINS na pessoa jurídica — sem riscos fiscais.</div>
+          </div>
+          <div class="rec-h-badge"><div class="rbv">📊</div><div class="rbl">ver estratégias</div></div>
+        </div>
+        <div class="rec-body">
+          <table class="ctable" style="margin-bottom:16px">
+            <thead><tr><th>Estratégia</th><th>Regime</th><th>Impacto</th><th>Aplicável?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>JCP — Juros sobre Capital Próprio</strong><br><span style="font-size:.72rem;color:var(--muted)">Dedução do PL × TJLP da base do IRPJ/CSLL</span></td><td>Lucro Real</td><td class="mono">${jcp?`− ${fmt(jcp.economiaIRPJ)}/ano`:'Exige LR + PL relevante'}</td><td>${S.regime==='real'&&jcp?`<span class="bdg bdg-green">✓ Disponível</span>`:`<span class="bdg" style="background:var(--bg3);color:var(--muted)">${S.regime==='real'?'PL insuficiente':'Só no LR'}</span>`}</td></tr>
+              <tr><td><strong>Aproveitamento de créditos PIS/COFINS</strong><br><span style="font-size:.72rem;color:var(--muted)">Créditos sobre insumos, energia, aluguel, etc.</span></td><td>Lucro Real</td><td>Reduz PIS/COFINS efetivo</td><td>${S.regime==='real'?`<span class="bdg bdg-green">✓ Já disponível</span>`:`<span class="bdg" style="background:var(--bg3);color:var(--muted)">Só no LR</span>`}</td></tr>
+              <tr><td><strong>Dedução de despesas operacionais</strong><br><span style="font-size:.72rem;color:var(--muted)">Aluguel, salários, serviços, depreciação</span></td><td>Lucro Real</td><td>Reduz base do IRPJ/CSLL</td><td>${S.regime==='real'?`<span class="bdg bdg-green">✓ Maximizar</span>`:`<span class="bdg" style="background:var(--bg3);color:var(--muted)">Só no LR</span>`}</td></tr>
+              <tr><td><strong>Aplicações da PJ em LCI/LCA (fora PJ)</strong><br><span style="font-size:.72rem;color:var(--muted)">Pessoa jurídica NÃO tem isenção — diferente da PF</span></td><td>Todos</td><td>⚠️ PJ paga IR normal sobre LCI/LCA</td><td><span class="bdg bdg-gold">Atenção — isenção só vale para PF</span></td></tr>
+              <tr><td><strong>Separar atividades em empresas diferentes</strong><br><span style="font-size:.72rem;color:var(--muted)">Ex: separar revenda (8% presunção) de serviços (32%)</span></td><td>LP / LR</td><td>Reduz base presumida da parte de serviços</td><td><span class="bdg bdg-gold">Avaliar com contador</span></td></tr>
+              <tr><td><strong>Compensação de prejuízos fiscais</strong><br><span style="font-size:.72rem;color:var(--muted)">Limitado a 30% do lucro/ano, sem prazo de vencimento</span></td><td>Lucro Real</td><td>Reduz IRPJ/CSLL de exercícios lucrativos</td><td>${S.regime==='real'?`<span class="bdg bdg-green">✓ Verificar histórico</span>`:`<span class="bdg" style="background:var(--bg3);color:var(--muted)">Só no LR</span>`}</td></tr>
+            </tbody>
+          </table>
+          <div class="warn-box"><p>⚠️ <strong>ALERTA:</strong> PJ não tem isenção de IR sobre LCI, LCA, CRI, CRA — isenção é exclusiva para pessoa física. Investimentos da empresa em produtos de renda fixa pagam IR normalmente, conforme o regime tributário. Já os FIIs podem ser isentos para PJ em algumas condições — consulte seu assessor.</p></div>
+        </div>
+      </div>
+
+      <!-- REC 4: PF / IRPFM ──────── -->
+      <div class="rec-card">
+        <div class="rec-header dark-h">
+          <div class="rec-h-left">
+            <div class="rec-num">Recomendação 04 · Otimização PF e IRPFM</div>
+            <div class="rec-htitle">Como reduzir o imposto pessoal do sócio</div>
+            <div class="rec-hdesc">Estratégias para reduzir a base do IRPFM e o IR pessoal, migrando para instrumentos isentos e controlando o timing de recebimento.</div>
+          </div>
+          <div class="rec-h-badge"><div class="rbv">− ${fmt(econLCI+irpfmLiq*.3)}</div><div class="rbl">potencial/ano</div></div>
+        </div>
+        <div class="rec-body">
+          <div class="scenario-grid">
+            <div class="scen scen-atual">
+              <div class="scen-label">❌ Perfil atual de investimentos PF</div>
+              <div class="scen-val">IRPFM: ${fmt(irpfmLiq)}/ano</div>
+              <ul class="scen-items">
+                <li>CDB/fundos tributáveis: ${fmt(S.rendTrib)}</li>
+                <li>LCI/LCA isentos: ${fmt(S.rendIsento)}</li>
+                <li>Base IRPFM: ${fmt(basePFM)}</li>
+                <li>${basePFM>600000?'⚠ Acima do teto de isenção':'✓ Dentro da isenção'}</li>
+              </ul>
+            </div>
+            <div class="scen scen-ideal">
+              <div class="scen-label">✅ Perfil recomendado</div>
+              <div class="scen-val">IRPFM: ${fmt(Math.max(0,irpfmLiq-econLCI))}/ano</div>
+              <ul class="scen-items">
+                <li>Migrar CDB → LCI/LCA: economiza ${fmt(econLCI)}</li>
+                <li>Base IRPFM reduzida: ${fmt(Math.max(0,basePFM-S.rendTrib))}</li>
+                <li>Rendimentos isentos: ${fmt(S.rendIsento+S.rendTrib)}</li>
+                <li>✓ LCI/LCA ficam fora do IRPFM</li>
+              </ul>
+            </div>
+          </div>
+          ${econLCI>0?`<div class="economy-banner"><div><div class="eb-left">Migrando CDB/fundos para LCI/LCA — saem da base do IRPFM</div><div class="eb-law">Lei 15.270/2025 · Art. 16-A §1º XI · LCI/LCA isentos para PF e fora do IRPFM</div></div><div class="eb-val">− ${fmt(econLCI)}/ano</div></div>`:''}
+          <div class="action-steps">
+            <div class="astep"><div class="astep-n">1</div><div class="astep-t">Migrar para LCI/LCA</div><div class="astep-d">Substituir CDB por LCI/LCA/CRI/CRA de prazo equivalente retira esses rendimentos da base do IRPFM. Zero IR na fonte + zero impacto no IRPFM.</div><div class="astep-law">Lei 11.033/2004 · Art. 3º · Lei 15.270/2025 Art. 16-A</div></div>
+            <div class="astep"><div class="astep-n">2</div><div class="astep-t">Usar FIIs no portfólio</div><div class="astep-d">FIIs com ≥100 cotistas e cotas em bolsa: isentos de IR e fora da base do IRPFM. Permitem renda mensal isenta sem impacto no imposto mínimo.</div><div class="astep-law">Lei 8.668/93 · Lei 15.270/2025 Art. 16-A §1º XI</div></div>
+            <div class="astep"><div class="astep-n">3</div><div class="astep-t">Controlar a renda anual</div><div class="astep-d">Se a soma de dividendos + pró-labore + rendimentos estiver perto de R$600k, ajuste o timing de distribuição — retarde para o ano seguinte quando possível.</div><div class="astep-law">Lei 15.270/2025 · Art. 16-A · base por ano-calendário</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REC 5: HOLDING ──────── -->
+      <div class="rec-card">
+        <div class="rec-header ${holdingPct>=.6?'green-h':holdingPct>=.35?'gold-h':'dark-h'}">
+          <div class="rec-h-left">
+            <div class="rec-num">Recomendação 05 · Holding patrimonial</div>
+            <div class="rec-htitle">${holdingPct>=.6?'Holding é recomendada para o seu perfil':holdingPct>=.35?'Holding merece avaliação aprofundada':'Holding não é prioritária agora'}</div>
+            <div class="rec-hdesc">${holdingPct>=.6?`Pontuação ${holding.tot}/${holding.max} — múltiplos critérios indicam benefício concreto. Economia estimada: ${fmt(econHolding)}/ano.`:holdingPct>=.35?`Pontuação ${holding.tot}/${holding.max} — alguns critérios favoráveis, mas a decisão depende de variáveis específicas. Simule com seu contador.`:`Pontuação ${holding.tot}/${holding.max} — com o perfil atual, o custo de manutenção da holding provavelmente supera os benefícios fiscais.`}</div>
+          </div>
+          <div class="rec-h-badge"><div class="rbv">${holding.tot}/${holding.max}</div><div class="rbl">score holding</div></div>
+        </div>
+        <div class="rec-body">
+          <div class="holding-verdict">
+            <div class="hv-bar" style="background:var(--bg4)"><div class="hv-bar-fill" style="background:${holdingPct>=.6?'var(--green)':holdingPct>=.35?'var(--amber)':'var(--muted2)'}" data-w="${(holdingPct*100).toFixed(0)}"></div></div>
+            <div class="hv-main">
+              <div class="hv-top">
+                <div class="hv-verdict">${holding.tot}/${holding.max} pontos · ${holdingPct>=.6?'Recomendada':holdingPct>=.35?'Avaliar':'Não prioritária'}</div>
+                <div class="hv-score"><span>${Math.round(holdingPct*100)}%</span>dos critérios favoráveis</div>
+              </div>
+              <div class="criteria-list">
+                ${holding.sc.map(c=>`
+                  <div class="crit-item">
+                    <div class="crit-top"><span class="crit-name">${c.t}</span><span class="crit-pts ${c.v}">${c.pts}/${c.max} pts</span></div>
+                    <div class="crit-body">${c.msg}</div>
+                    <div class="crit-law">${c.law}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          ${holdingPct>=.35?`
+          <div style="overflow-x:auto;margin-top:16px">
+            <table class="ctable">
+              <thead><tr><th>Fluxo tributário</th><th>Sem holding (atual)</th><th>Com holding</th><th>Economia</th></tr></thead>
+              <tbody>
+                <tr><td>IRRF sobre dividendos</td><td class="mono" style="color:var(--red)">${fmt(irrfDiv)}/ano</td><td class="mono" style="color:var(--green)">${fmt(irrfDiv*.2)}/ano</td><td class="mono best">− ${fmt(irrfDiv*.8)}</td></tr>
+                <tr><td>IRPFM do sócio</td><td class="mono" style="color:var(--red)">${fmt(irpfmLiq)}/ano</td><td class="mono" style="color:var(--green)">${fmt(irpfmLiq*.15)}/ano</td><td class="mono best">− ${fmt(irpfmLiq*.85)}</td></tr>
+                <tr><td>Custo manutenção holding</td><td class="mono">—</td><td class="mono" style="color:var(--red)">− ${fmt(18000)}/ano</td><td class="mono" style="color:var(--red)">− ${fmt(18000)}</td></tr>
+                <tr><td><strong>Economia líquida estimada</strong></td><td></td><td></td><td class="mono best">${fmt(Math.max(0,econHolding))}/ano</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="action-steps" style="margin-top:16px">
+            <div class="astep"><div class="astep-n">1</div><div class="astep-t">Holding recebe dividendos isentos</div><div class="astep-d">Dividendos entre PJs (da operacional para a holding) são isentos de IRPF. A holding acumula caixa sem tributação imediata.</div><div class="astep-law">Lei 9.249/95 · Art. 10 — isenção entre PJs</div></div>
+            <div class="astep"><div class="astep-n">2</div><div class="astep-t">Controle o timing da distribuição</div><div class="astep-d">A holding distribui ao sócio quando e quanto quiser — abaixo de R$50k/mês por empresa para evitar IRRF. Elimina ou reduz o IRPFM retendo caixa na PJ.</div><div class="astep-law">Lei 15.270/2025 · Art. 6º-A e Art. 16-A</div></div>
+            <div class="astep"><div class="astep-n">3</div><div class="astep-t">Sucessão via cotas</div><div class="astep-d">Doação de cotas com reserva de usufruto: você continua administrando, os filhos são cotistas. Sucessão sem inventário, economia de ITCMD.</div><div class="astep-law">CC Art. 1.390 · ITCMD estadual · Planejamento preventivo</div></div>
+          </div>`:''}
+
+          <div class="warn-box" style="margin-top:14px"><p>⚠️ Holding exige abertura de empresa, escrituração contábil dupla e assessoria jurídica. Custo estimado de manutenção: R$1.000–2.000/mês. A economia tributária precisa superar esse custo para compensar.</p></div>
+        </div>
+      </div>
+
+    </div><!-- /laudo-section -->
+
+    <div class="print-cta">
+      <div><h3>Este laudo é o ponto de partida da conversa com seu contador</h3><p>Imprima ou salve como PDF e leve para a próxima reunião. Cada recomendação tem o embasamento legal para facilitar a discussão.</p></div>
+      <button class="btn-print" onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+    </div>
+  `;
+
+  document.getElementById('laudo-content').innerHTML = html;
+
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.ci-fill').forEach(el=>{setTimeout(()=>{el.style.width=el.dataset.w+'%';},80);});
+    document.querySelectorAll('.hv-bar-fill').forEach(el=>{setTimeout(()=>{el.style.width=el.dataset.w+'%';},300);});
+  });
+  [1,2,3,4].forEach(i=>{document.getElementById('pn'+i).textContent='✓';document.getElementById('pt'+i).classList.add('done');});
+}
+
+function toggleDet(id){document.getElementById(id).classList.toggle('open');}
+</script>
+</body>
+</html>
